@@ -4,199 +4,175 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Industrial Symbiosis Optimiser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body data-mode="user">
-<header>
-  <div class="topbar">
-    <div>
-      <h1>Industrial Symbiosis Optimiser</h1>
-      <p class="sub user-only">Find a home for your factory's by-products: steel slag, bagasse ash and molasses.</p>
-      <p class="sub dev-only">Sugar, steel and cement exchange network for India. Multi-objective optimisation (NSGA-II) against four baselines and an LP weighted-sum reference front.</p>
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient-aura" aria-hidden="true">
+  <span class="orb orb-copper"></span>
+  <span class="orb orb-green"></span>
+  <span class="orb orb-steel"></span>
+</div>
+
+<header class="masthead">
+  <div class="masthead-grid">
+    <div class="masthead-main">
+      <h1 class="display-title">Industrial <em class="copper-word">Symbiosis</em> Optimiser</h1>
+      <p class="sub">Find a home for your factory's by-products: steel slag, bagasse ash and molasses.</p>
     </div>
-    <div class="modeswitch" role="group" aria-label="Choose view">
-      <button type="button" id="mode-user" aria-pressed="true">User</button>
-      <button type="button" id="mode-dev" aria-pressed="false">Developer</button>
-    </div>
+
+    <aside class="masthead-card tilt-card spotlight" aria-label="Scope notice and visual">
+      <div class="hero-media">
+        <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="3D editorial sculpture of steel beams, warm copper ribbon, and green sugarcane">
+      </div>
+      <div class="hero-card-body">
+        <p class="banner"><strong>Planning-stage estimates.</strong> Results are at state level (not plant to plant) and some prices and limits are assumptions, flagged on every result. Use them to shortlist options, then confirm with the receiving plant.</p>
+      </div>
+    </aside>
   </div>
-  <p class="banner user-only"><strong>Planning-stage estimates.</strong> Results are at state level (not plant to plant) and some prices and limits are assumptions, flagged on every result. Use them to shortlist options, then confirm with the receiving plant.</p>
-  <p class="banner dev-only"><strong>Pipeline test.</strong> State-level network: distances are hub-to-hub estimates, and unsourced prices and absorption shares are flagged placeholders (see Parameters). Treat results as method comparison, not as recommendations.</p>
 </header>
 
-<main id="user-view" class="user-only">
-<div class="tabs" role="tablist" aria-label="Choose how to search">
-  <button type="button" role="tab" id="tab-state" aria-selected="true">Match by state</button>
-  <button type="button" role="tab" id="tab-pin" aria-selected="false">Pin to pin <span class="pill">Maharashtra</span></button>
-</div>
-<div id="u-state-flow">
-<section class="panel" id="u-form" aria-labelledby="u-form-h">
-  <h2 id="u-form-h" class="visually-hidden">Tell us about your plant</h2>
-
-  <div class="step"><h3 class="steph">What kind of plant are you?</h3>
-    <div class="rolecards" id="u-roles"></div></div>
-
-  <div class="step" id="u-mat-step" hidden><h3 class="steph" id="u-mat-q">Which by-product?</h3>
-    <div class="chips" id="u-materials"></div></div>
-
-  <div class="step" id="u-state-step" hidden><h3 class="steph">Which state is your plant in?</h3>
-    <select id="u-state" aria-label="State"></select>
-    <p class="muted" id="u-state-note"></p></div>
-
-  <div class="step" id="u-tonnes-step" hidden><h3 class="steph">How many tonnes a year? <span class="opt">optional</span></h3>
-    <div class="inline"><input type="number" id="u-tonnes" min="0" step="100" inputmode="numeric" placeholder="e.g. 5000" aria-label="Tonnes per year"><span class="muted">tonnes per year</span></div></div>
-
-  <details class="more" id="u-more" hidden><summary>More options</summary>
-    <div class="grid">
-      <label>Data year<select id="u-season"></select></label>
-      <label>How much waste is available<select id="u-case"><option value="low">Lower than usual</option><option value="base" selected>Typical</option><option value="high">Higher than usual</option></select></label>
-    </div>
-  </details>
-</section>
-
-<section id="u-empty" class="panel emptystate">
-  <h2>How this works</h2>
-  <ol class="how">
-    <li><b>Tell us who you are.</b> Pick your plant type, by-product and state.</li>
-    <li><b>See where it can go.</b> We score each option on technical fit, economics, CO2 and use of the waste, and give you one best match.</li>
-    <li><b>Check, then call.</b> Each result lists what to ask the other plant.</li>
-  </ol>
-</section>
-
-<div id="u-result" hidden aria-live="polite">
-  <section class="panel hero" id="u-hero"></section>
-  <section class="panel" id="u-callout-wrap" hidden></section>
-  <section class="panel">
-    <h2 id="u-opts-h">Your options</h2>
-    <div class="optcards" id="u-top"></div>
-    <div class="row"><button type="button" class="ghost" id="u-toggle-all">Show all states</button></div>
-    <div class="tablewrap" id="u-all-wrap" hidden><table id="u-all"></table></div>
-  </section>
-  <section class="panel">
-    <h2>Map</h2>
-    <div id="umap" role="img" aria-label="Map of your state and the best partner states"></div>
-    <p class="muted">Lines go from your state hub to the partner state hubs. Locations are state-level, not plant locations.</p>
-  </section>
-  <section class="panel" id="u-plan-panel"></section>
-  <section class="panel">
-    <h2>Before you contact them</h2>
-    <p class="muted">Questions worth asking the other plant:</p>
-    <ul id="u-questions" class="qlist"></ul>
-  </section>
-  <section class="panel">
-    <details id="u-basis"><summary><h2 class="inl">What these numbers are based on</h2></summary>
-      <div id="u-basis-body"></div>
-    </details>
-  </section>
-</div>
-</div>
-<div id="u-pin-flow" hidden>
-<section class="panel" id="p-form" aria-labelledby="p-form-h">
-  <h2 id="p-form-h" class="visually-hidden">Pin your plant and the receiving plant</h2>
-  <p class="muted">Pilot for Maharashtra. Drop a pin where your plant is and another where the receiving plant is, and get the analysis for that exact pair.</p>
-  <div class="step"><h3 class="steph">Which by-product do you send?</h3><div class="chips" id="p-materials"></div><p class="muted" id="p-mat-note"></p></div>
-  <div class="step"><h3 class="steph">Drop the two pins</h3>
-    <div class="pinbtns">
-      <button type="button" class="chip" id="p-set-exp" aria-pressed="true">Place my plant <span class="dot exp"></span></button>
-      <button type="button" class="chip" id="p-set-imp" aria-pressed="false">Place the receiving plant <span class="dot imp"></span></button>
-      <button type="button" class="ghost" id="p-example">Try an example</button>
-      <button type="button" class="ghost" id="p-clear">Clear pins</button>
-    </div>
-    <div id="pmap" role="application" aria-label="Map of Maharashtra. Click to place a pin, drag a pin to move it."></div>
-    <p class="muted" id="p-coords">Click the map to place your plant. Drag a pin to adjust it.</p>
+<main id="user-view">
+  <div class="tabs" role="tablist" aria-label="Choose how to search">
+    <button type="button" role="tab" id="tab-state" aria-selected="true">Match by state</button>
+    <button type="button" role="tab" id="tab-pin" aria-selected="false">Pin to pin <span class="pill">Maharashtra</span></button>
   </div>
-  <div class="step"><h3 class="steph">Quantities <span class="opt">optional</span></h3>
-    <div class="grid">
-      <label>Tonnes you send per year<input type="number" id="p-tonnes" min="0" step="100" inputmode="numeric" placeholder="e.g. 5000"></label>
-      <label>Tonnes per year the receiver can take<input type="number" id="p-cap" min="0" step="100" inputmode="numeric" placeholder="e.g. 20000"></label>
+
+  <div id="u-state-flow">
+    <div class="editorial-split">
+      <section class="panel sticky-col spotlight" id="u-form" aria-labelledby="u-form-h">
+        <h2 id="u-form-h" class="visually-hidden">Tell us about your plant</h2>
+
+        <div class="step"><h3 class="steph">What kind of plant are you?</h3>
+          <div class="rolecards" id="u-roles"></div></div>
+
+        <div class="step" id="u-mat-step" hidden><h3 class="steph" id="u-mat-q">Which by-product?</h3>
+          <div class="chips" id="u-materials"></div></div>
+
+        <div class="step" id="u-state-step" hidden><h3 class="steph">Which state is your plant in?</h3>
+          <select id="u-state" aria-label="State"></select>
+          <p class="muted" id="u-state-note"></p></div>
+
+        <div class="step" id="u-tonnes-step" hidden><h3 class="steph">How many tonnes a year? <span class="opt">optional</span></h3>
+          <div class="inline"><input type="number" id="u-tonnes" min="0" step="100" inputmode="numeric" placeholder="e.g. 5000" aria-label="Tonnes per year"><span class="muted">tonnes per year</span></div></div>
+
+        <details class="more" id="u-more" hidden><summary>More options</summary>
+          <div class="grid">
+            <label>Data year<select id="u-season"></select></label>
+            <label>How much waste is available<select id="u-case"><option value="low">Lower than usual</option><option value="base" selected>Typical</option><option value="high">Higher than usual</option></select></label>
+          </div>
+        </details>
+      </section>
+
+      <div class="results-col">
+        <section id="u-empty" class="panel emptystate dark-panel spotlight">
+          <div class="empty-visual">
+            <img src="{{ url_for('static', filename='img/steel.jpg') }}" alt="Steel slag and cement clinker visual">
+            <img src="{{ url_for('static', filename='img/sugar.jpg') }}" alt="Sugarcane and bio-ethanol visual">
+          </div>
+          <h2>How this works</h2>
+          <ol class="how">
+            <li><b>Tell us who you are.</b> Pick your plant type, by-product and state.</li>
+            <li><b>See where it can go.</b> We score each option on technical fit, economics, CO2 and use of the waste, and give you one best match.</li>
+            <li><b>Check, then call.</b> Each result lists what to ask the other plant.</li>
+          </ol>
+        </section>
+
+        <div id="u-result" hidden aria-live="polite">
+          <section class="panel hero dark-panel tilt-card spotlight" id="u-hero"></section>
+          <section class="panel" id="u-callout-wrap" hidden></section>
+          <section class="panel spotlight">
+            <h2 id="u-opts-h">Your options</h2>
+            <div class="optcards" id="u-top"></div>
+            <div class="row"><button type="button" class="ghost" id="u-toggle-all">Show all states</button></div>
+            <div class="tablewrap" id="u-all-wrap" hidden><table id="u-all"></table></div>
+          </section>
+          <section class="panel spotlight">
+            <h2>Map</h2>
+            <div id="umap" role="img" aria-label="Map of your state and the best partner states"></div>
+            <p class="muted">Lines go from your state hub to the partner state hubs. Locations are state-level, not plant locations.</p>
+          </section>
+          <section class="panel spotlight" id="u-plan-panel"></section>
+          <section class="panel copper-panel spotlight">
+            <h2>Before you contact them</h2>
+            <p class="muted">Questions worth asking the other plant:</p>
+            <ul id="u-questions" class="qlist"></ul>
+          </section>
+          <section class="panel spotlight">
+            <details id="u-basis"><summary><h2 class="inl">What these numbers are based on</h2></summary>
+              <div id="u-basis-body"></div>
+            </details>
+          </section>
+        </div>
+      </div>
     </div>
   </div>
-</section>
-<section id="p-empty" class="panel emptystate"><h2>What you get</h2>
-  <ol class="how"><li><b>Distance and mode</b> for your exact pair, road or rail.</li><li><b>Money and CO2 per tonne</b>, with a low/high range, and the distance beyond which it stops paying.</li><li><b>A match score</b> from technical fit, economics, CO2 and use of waste, plus questions to ask the receiver.</li></ol></section>
-<div id="p-result" hidden aria-live="polite">
-  <section class="panel hero" id="p-hero"></section>
-  <section class="panel"><h2>Money against distance</h2><div class="chartbox"><canvas id="p-chart" role="img" aria-label="Net value per tonne against haul distance, with your pair marked"></canvas></div><p class="muted" id="p-chart-note"></p></section>
-  <section class="panel"><h2>Before you contact them</h2><ul id="p-questions" class="qlist"></ul></section>
-  <section class="panel"><details id="p-basis"><summary><h2 class="inl">What these numbers are based on</h2></summary><div id="p-basis-body"></div></details></section>
-</div>
-</div>
-<p class="muted foot user-only">Switch to Developer view (top right) for the optimisation methods, trade-off charts, sensitivity tests and parameter tables.</p>
+
+  <div id="u-pin-flow" hidden>
+    <div class="editorial-split pin-split">
+      <section class="panel" id="p-form" aria-labelledby="p-form-h">
+        <h2 id="p-form-h" class="visually-hidden">Pin your plant and the receiving plant</h2>
+        <p class="muted">Pilot for Maharashtra. Drop a pin where your plant is and another where the receiving plant is, and get the analysis for that exact pair.</p>
+        <div class="step"><h3 class="steph">Which by-product do you send?</h3><div class="chips" id="p-materials"></div><p class="muted" id="p-mat-note"></p></div>
+        <div class="step"><h3 class="steph">Drop the two pins</h3>
+          <div class="pinbtns">
+            <button type="button" class="chip" id="p-set-exp" aria-pressed="true">Place my plant <span class="dot exp"></span></button>
+            <button type="button" class="chip" id="p-set-imp" aria-pressed="false">Place the receiving plant <span class="dot imp"></span></button>
+            <button type="button" class="ghost" id="p-example">Try an example</button>
+            <button type="button" class="ghost" id="p-clear">Clear pins</button>
+          </div>
+          <div id="pmap" role="application" aria-label="Map of Maharashtra. Click to place a pin, drag a pin to move it."></div>
+          <p class="muted" id="p-coords">Click the map to place your plant. Drag a pin to adjust it.</p>
+        </div>
+        <div class="step"><h3 class="steph">Quantities <span class="opt">optional</span></h3>
+          <div class="grid">
+            <label>Tonnes you send per year<input type="number" id="p-tonnes" min="0" step="100" inputmode="numeric" placeholder="e.g. 5000"></label>
+            <label>Tonnes per year the receiver can take<input type="number" id="p-cap" min="0" step="100" inputmode="numeric" placeholder="e.g. 20000"></label>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-col">
+        <section id="p-empty" class="panel emptystate dark-panel spotlight">
+          <div class="empty-visual">
+            <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="Maharashtra industrial symbiosis visual">
+            <img src="{{ url_for('static', filename='img/sugar.jpg') }}" alt="Bio-ethanol and bagasse ash visual">
+          </div>
+          <h2>What you get</h2>
+          <ol class="how"><li><b>Distance and mode</b> for your exact pair, road or rail.</li><li><b>Money and CO2 per tonne</b>, with a low/high range, and the distance beyond which it stops paying.</li><li><b>A match score</b> from technical fit, economics, CO2 and use of waste, plus questions to ask the receiver.</li></ol>
+        </section>
+        <div id="p-result" hidden aria-live="polite">
+          <section class="panel hero dark-panel tilt-card spotlight" id="p-hero"></section>
+          <section class="panel spotlight">
+            <h2>Money against distance</h2>
+            <div class="chartbox"><canvas id="p-chart" role="img" aria-label="Net value per tonne against haul distance, with your pair marked"></canvas></div>
+            <p class="muted" id="p-chart-note"></p>
+          </section>
+          <section class="panel copper-panel spotlight"><h2>Before you contact them</h2><ul id="p-questions" class="qlist"></ul></section>
+          <section class="panel spotlight"><details id="p-basis"><summary><h2 class="inl">What these numbers are based on</h2></summary><div id="p-basis-body"></div></details></section>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 
-<main id="dev-view" class="dev-only">
-<section class="panel controls">
-  <h2>Scenario</h2>
-  <div class="grid">
-    <label>Sugar season<select id="season"></select></label>
-    <label>Availability case<select id="case"></select></label>
-    <label>Cost case<select id="cost_case"></select></label>
-    <label>Steel slag year<select id="steel_year"><option>2020-21</option><option>2024-25</option></select></label>
-    <label>Min. compatibility <output id="thr_out">0.50</output><input type="range" id="threshold" min="0.3" max="0.9" step="0.01" value="0.5"></label>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="display-mini">Industrial Symbiosis Optimiser</span>
+      <span class="mono-tag copper">COLLEGE PROJECT — 2026</span>
+    </div>
   </div>
-  <h3>Weights for the weighted-sum method</h3>
-  <div class="grid">
-    <label>Economic <output></output><input type="range" class="w" id="w_economic" min="0" max="1" step="0.05" value="0.3"></label>
-    <label>Utilisation <output></output><input type="range" class="w" id="w_utilisation" min="0" max="1" step="0.05" value="0.3"></label>
-    <label>Transport work <output></output><input type="range" class="w" id="w_transport_work" min="0" max="1" step="0.05" value="0.15"></label>
-    <label>CO2 <output></output><input type="range" class="w" id="w_co2" min="0" max="1" step="0.05" value="0.25"></label>
-  </div>
-  <div class="row">
-    <button id="run">Run live</button>
-    <button id="reset" class="ghost">Load precomputed</button>
-    <span id="status" class="muted"></span>
-  </div>
-</section>
+</footer>
 
-<section class="panel">
-  <h2>Method comparison</h2>
-  <div class="kpis" id="kpis"></div>
-  <div class="tablewrap"><table id="cmp"></table></div>
-  <p class="muted" id="nsga_note"></p>
-</section>
-
-<section class="panel">
-  <h2>Pareto front</h2>
-  <div class="row">
-    <label>X axis<select id="xaxis"></select></label>
-    <label>Y axis<select id="yaxis"></select></label>
-  </div>
-  <div class="chartbox"><canvas id="pareto"></canvas></div>
-  <p class="muted">Dots are non-dominated solutions (NSGA-II, and LP solutions for 35 objective weightings). Labelled markers are the five methods.</p>
-</section>
-
-<section class="panel">
-  <h2>Matches <select id="method"></select></h2>
-  <div id="map"></div>
-  <div class="tablewrap"><table id="flows"></table></div>
-</section>
-
-<section class="panel">
-  <h2>Lanes</h2>
-  <div class="tablewrap"><table id="lanes"></table></div>
-  <h3>Not modelled yet</h3>
-  <ul id="notmod"></ul>
-</section>
-
-<section class="panel">
-  <h2>Sensitivity (one parameter at a time, weighted-sum solution)</h2>
-  <div class="tablewrap"><table id="sens"></table></div>
-</section>
-
-<section class="panel">
-  <h2>Parameters</h2>
-  <div class="tablewrap"><table id="params"></table></div>
-</section>
-
-<section class="panel">
-  <h2>Forecasting</h2>
-  <div id="forecast"></div>
-</section>
-</main>
 <script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
 <script src="{{ url_for('static', filename='vendor/leaflet.js') }}"></script>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
 <script src="{{ url_for('static', filename='user.js') }}"></script>
 <script src="{{ url_for('static', filename='pin.js') }}"></script>
+<script src="{{ url_for('static', filename='motion.js') }}"></script>
 </body>
 </html>

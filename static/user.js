@@ -22,21 +22,7 @@
   let OPT = null, S = { role: null, material: null, state: null, tonnes: null, season: "2024-25", case: "base" };
   let DATA = null, seq = 0, timer = null, umap = null, ulayer = null, showAll = false;
 
-  /* ------------------------------ mode switch ------------------------------ */
-  function setMode(m, persist = true) {
-    document.body.dataset.mode = m;
-    $("mode-user").setAttribute("aria-pressed", String(m === "user"));
-    $("mode-dev").setAttribute("aria-pressed", String(m === "dev"));
-    if (persist) { try { localStorage.setItem("symbiosis_mode", m); } catch (e) { /* storage may be blocked */ } }
-    try { history.replaceState(null, "", location.pathname + location.search + (m === "dev" ? "#dev" : "")); } catch (e) { /* ignore */ }
-    if (m === "dev") { window.DevMode.start(); setTimeout(() => window.DevMode.refresh(), 80); }
-    else if (umap) setTimeout(() => umap.invalidateSize(), 80);
-  }
-  function initialMode() {
-    if (location.hash === "#dev") return "dev";
-    try { const m = localStorage.getItem("symbiosis_mode"); if (m === "dev" || m === "user") return m; } catch (e) { /* ignore */ }
-    return "user";
-  }
+  /* ------------------------------ single-window init ------------------------------ */
 
   /* ------------------------------ form ------------------------------ */
   const role = () => OPT.roles[S.role];
@@ -275,9 +261,6 @@
 
   /* ------------------------------ init ------------------------------ */
   async function init() {
-    $("mode-user").onclick = () => setMode("user");
-    $("mode-dev").onclick = () => setMode("dev");
-    setMode(initialMode(), false);
     try { OPT = await (await fetch("/api/user/options")).json(); } catch (e) { $("u-empty").innerHTML = "<h2>Could not load</h2><p class='muted'>The server did not respond. Please refresh.</p>"; return; }
     $("u-season").innerHTML = OPT.seasons.map((s) => `<option${s === S.season ? " selected" : ""}>${s}</option>`).join("");
     readUrl();

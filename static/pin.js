@@ -161,8 +161,8 @@
     if (chart) chart.destroy();
     const ylab = cost ? "Haul cost (₹ per tonne)" : "Net value (₹ per tonne)";
     chart = new Chart(ctx, { type: "line", data: { datasets: [
-      { label: ylab, data: D.curve.map((p) => ({ x: p.km, y: p.value })), borderColor: "#1f6f5c", backgroundColor: "#1f6f5c", pointRadius: 0, borderWidth: 2, tension: 0 },
-      { label: "Your pair", data: [{ x: dist.km, y: cost ? pt.transport_inr : pt.net_inr }], showLine: false, pointRadius: 7, pointHoverRadius: 8, backgroundColor: "#c2410c", borderColor: "#fff", borderWidth: 2 }] },
+      { label: ylab, data: D.curve.map((p) => ({ x: p.km, y: p.value })), borderColor: "#253746", backgroundColor: "#253746", pointRadius: 0, borderWidth: 2.5, tension: 0 },
+      { label: "Your pair", data: [{ x: dist.km, y: cost ? pt.transport_inr : pt.net_inr }], showLine: false, pointRadius: 7, pointHoverRadius: 9, backgroundColor: "#C47B45", borderColor: "#F3F0E9", borderWidth: 2 }] },
       options: { animation: false, responsive: true, maintainAspectRatio: false, parsing: false,
         scales: { x: { type: "linear", title: { display: true, text: "Haul distance (km)" } }, y: { title: { display: true, text: ylab } } },
         plugins: { legend: { position: "bottom" } } } });
@@ -196,7 +196,6 @@
     $("p-example").onclick = () => { initMap(); S.exp = [19.095, 74.749]; S.imp = [18.52, 73.86]; setActive("exp"); drawPins(); run(); };
     const numIn = (id, key) => ($(id).oninput = () => { clearTimeout(timer); timer = setTimeout(() => { const v = parseFloat($(id).value); S[key] = v > 0 ? v : null; run(); }, 450); });
     numIn("p-tonnes", "tonnes"); numIn("p-cap", "cap");
-    $("mode-user").addEventListener("click", () => setTimeout(() => map && map.invalidateSize(), 100));
   }
   init();
 })();

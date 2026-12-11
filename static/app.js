@@ -9,7 +9,7 @@ const AX = {
   net_co2_avoided_t: { label: "Net CO2 avoided (Mt/yr)", f: (v) => v / 1e6 },
 };
 const AXKEYS = Object.keys(AX);
-const COLORS = { nearest_feasible: "#8a6d3b", rule_based: "#7a5ea8", economic_only: "#c2543a", weighted_sum: "#2b7bb9", nsga2_compromise: "#1f6f5c" };
+const COLORS = { nearest_feasible: "#536878", rule_based: "#8a6d3b", economic_only: "#C47B45", weighted_sum: "#253746", nsga2_compromise: "#719B70" };
 let META = null, RES = null, pareto = null, map = null, layer = null;
 
 function el(tag, attrs = {}, html = "") { const e = document.createElement(tag); Object.assign(e, attrs); e.innerHTML = html; return e; }
@@ -75,8 +75,8 @@ function renderCompare() {
 function drawPareto() {
   const xk = $("xaxis").value, yk = $("yaxis").value, ix = AXKEYS.indexOf(xk), iy = AXKEYS.indexOf(yk);
   const pts = (arr) => arr.map((p) => ({ x: AX[xk].f(p[ix]), y: AX[yk].f(p[iy]) }));
-  const ds = [{ label: "LP weighted-sum front", data: pts(RES.front.lp_natural), backgroundColor: "rgba(43,123,185,.45)", pointRadius: 4 }];
-  if (RES.front.nsga2_natural) ds.unshift({ label: "NSGA-II front", data: pts(RES.front.nsga2_natural), backgroundColor: "rgba(31,111,92,.45)", pointRadius: 4 });
+  const ds = [{ label: "LP weighted-sum front", data: pts(RES.front.lp_natural), backgroundColor: "rgba(37,55,70,.45)", pointRadius: 4 }];
+  if (RES.front.nsga2_natural) ds.unshift({ label: "NSGA-II front", data: pts(RES.front.nsga2_natural), backgroundColor: "rgba(113,155,112,.50)", pointRadius: 4 });
   const keyOf = { net_economic_benefit_inr: "net_benefit_inr", waste_utilised_t: "utilised_t", transport_work_tkm: "transport_work_tkm", net_co2_avoided_t: "net_co2_t" };
   META.methods.filter((m) => RES.methods[m]).forEach((m) => { const s = RES.methods[m].summary;
     ds.push({ label: RES.methods[m].label, data: [{ x: AX[xk].f(s[keyOf[xk]]), y: AX[yk].f(s[keyOf[yk]]) }], backgroundColor: COLORS[m], borderColor: "#fff", borderWidth: 1.5, pointRadius: 8, pointStyle: "rectRot" }); });
@@ -89,7 +89,7 @@ function drawMatches() {
   const m = RES.methods[$("method").value] || RES.methods.weighted_sum, rows = m.flows;
   if (!map) { map = L.map("map", { scrollWheelZoom: false }).setView([22.5, 79], 5); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map); }
   if (layer) layer.remove(); layer = L.layerGroup().addTo(map);
-  const col = { STEEL_RAW: "#c2543a", ASH_POZ: "#7a5ea8", MOL_DIST: "#1f6f5c" }, maxT = Math.max(...rows.map((r) => r.tonnes), 1);
+  const col = { STEEL_RAW: "#253746", ASH_POZ: "#C47B45", MOL_DIST: "#719B70" }, maxT = Math.max(...rows.map((r) => r.tonnes), 1);
   rows.filter((r) => r.from !== r.to).forEach((r) => L.polyline([r.from_ll, r.to_ll], { color: col[r.lane], weight: 1 + 5 * Math.sqrt(r.tonnes / maxT), opacity: .6 })
     .bindTooltip(`${r.material}: ${r.from} to ${r.to}<br>${fmt(r.tonnes)} t, ${fmt(r.km)} km (${r.mode})`).addTo(layer));
   const nodes = {}; rows.forEach((r) => { nodes[r.from] = r.from_ll; nodes[r.to] = r.to_ll; });

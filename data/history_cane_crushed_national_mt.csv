@@ -1,3 +1,4 @@
-year,value,note
-2023,,fill: national cane crushed 2023-24 (state rows in derived file sum to a figure usable here)
-2024,281.066,sum of state rows in derived_statewise_sugar_byproducts_2024_25 (source All-India total 376.9 disagrees)
+year,value,status,note
+2023,318.0,Sourced,"SS 2023-24 cane crushed (ISMA / ChiniMandi via audit)"
+2024,282.1,Sourced,"SS 2024-25 cane crushed (ISMA / ChiniMandi via audit; derived state rows sum to 281.066 Mt)"
+2025,306.5,Sourced,"SS 2025-26 cane crushed (ISMA / ChiniMandi via audit)"

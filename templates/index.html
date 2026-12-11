@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Industrial Symbiosis Optimiser</title>
+<title>Industrial Symbiosis Optimiser (V6)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,8 +21,16 @@
 <header class="masthead">
   <div class="masthead-grid">
     <div class="masthead-main">
+      <div class="masthead-top">
+        <span class="mono-tag chip-steel">V6 · DEC 2026 AUDIT</span>
+        <div class="modeswitch" role="group" aria-label="Choose view">
+          <button type="button" id="mode-user" aria-pressed="true"><span class="slot-txt">User</span></button>
+          <button type="button" id="mode-dev" aria-pressed="false"><span class="slot-txt">Developer</span></button>
+        </div>
+      </div>
       <h1 class="display-title">Industrial <em class="copper-word">Symbiosis</em> Optimiser</h1>
-      <p class="sub">Find a home for your factory's by-products: steel slag, bagasse ash and molasses.</p>
+      <p class="sub user-only">Find a home for your factory's by-products: steel slag, bagasse ash and molasses.</p>
+      <p class="sub dev-only">Sugar, steel and cement exchange network for India. Multi-objective optimisation (LP-seeded NSGA-II) against four baselines and an exact LP Pareto front.</p>
     </div>
 
     <aside class="masthead-card tilt-card spotlight" aria-label="Scope notice and visual">
@@ -30,13 +38,14 @@
         <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="3D editorial sculpture of steel beams, warm copper ribbon, and green sugarcane">
       </div>
       <div class="hero-card-body">
-        <p class="banner"><strong>Planning-stage estimates.</strong> Results are at state level (not plant to plant) and some prices and limits are assumptions, flagged on every result. Use them to shortlist options, then confirm with the receiving plant.</p>
+        <p class="banner user-only"><strong>Planning-stage estimates.</strong> Results are at state level (not plant to plant). Every input is tagged as Sourced, Estimated or Assumed on every result. Use them to shortlist options, then confirm with the receiving plant.</p>
+        <p class="banner dev-only"><strong>Pipeline test (V6).</strong> State-level network updated with the Dec 2026 dataset audit (~30 Mt/yr slag, RMI/NITI freight CO2, FBIL FX, raw-ash gate prices). See Parameters for Sourced / Estimated / Assumed provenance.</p>
       </div>
     </aside>
   </div>
 </header>
 
-<main id="user-view">
+<main id="user-view" class="user-only">
   <div class="tabs" role="tablist" aria-label="Choose how to search">
     <button type="button" role="tab" id="tab-state" aria-selected="true">Match by state</button>
     <button type="button" role="tab" id="tab-pin" aria-selected="false">Pin to pin <span class="pill">Maharashtra</span></button>
@@ -113,64 +122,205 @@
   </div>
 
   <div id="u-pin-flow" hidden>
-    <div class="editorial-split pin-split">
-      <section class="panel" id="p-form" aria-labelledby="p-form-h">
-        <h2 id="p-form-h" class="visually-hidden">Pin your plant and the receiving plant</h2>
-        <p class="muted">Pilot for Maharashtra. Drop a pin where your plant is and another where the receiving plant is, and get the analysis for that exact pair.</p>
-        <div class="step"><h3 class="steph">Which by-product do you send?</h3><div class="chips" id="p-materials"></div><p class="muted" id="p-mat-note"></p></div>
-        <div class="step"><h3 class="steph">Drop the two pins</h3>
-          <div class="pinbtns">
-            <button type="button" class="chip" id="p-set-exp" aria-pressed="true">Place my plant <span class="dot exp"></span></button>
-            <button type="button" class="chip" id="p-set-imp" aria-pressed="false">Place the receiving plant <span class="dot imp"></span></button>
-            <button type="button" class="ghost" id="p-example">Try an example</button>
-            <button type="button" class="ghost" id="p-clear">Clear pins</button>
-          </div>
-          <div id="pmap" role="application" aria-label="Map of Maharashtra. Click to place a pin, drag a pin to move it."></div>
-          <p class="muted" id="p-coords">Click the map to place your plant. Drag a pin to adjust it.</p>
+    <section class="panel spotlight pin-setup" id="p-form" aria-labelledby="p-form-h">
+      <div class="pin-setup-head">
+        <div>
+          <span class="mono-tag copper">Maharashtra Pilot · Pair Evaluator</span>
+          <h2 id="p-form-h">Pin to pin corridor check</h2>
         </div>
-        <div class="step"><h3 class="steph">Quantities <span class="opt">optional</span></h3>
-          <div class="grid">
-            <label>Tonnes you send per year<input type="number" id="p-tonnes" min="0" step="100" inputmode="numeric" placeholder="e.g. 5000"></label>
-            <label>Tonnes per year the receiver can take<input type="number" id="p-cap" min="0" step="100" inputmode="numeric" placeholder="e.g. 20000"></label>
+        <div class="pinbtns pin-actions">
+          <button type="button" class="ghost" id="p-example">Try an example</button>
+          <button type="button" class="ghost" id="p-clear">Clear pins</button>
+        </div>
+      </div>
+
+      <div class="pin-controls-grid">
+        <div class="pin-control-block step">
+          <h3 class="steph">By-product sent</h3>
+          <div class="chips" id="p-materials"></div>
+          <p class="muted pin-sub" id="p-mat-note"></p>
+        </div>
+        <div class="pin-control-block step">
+          <h3 class="steph">Annual quantities <span class="opt">optional · scales chart</span></h3>
+          <div class="pin-qty-grid">
+            <label>Your tonnes / yr<input type="number" id="p-tonnes" min="0" step="100" inputmode="numeric" placeholder="e.g. 5000"></label>
+            <label>Receiver capacity / yr<input type="number" id="p-cap" min="0" step="100" inputmode="numeric" placeholder="e.g. 20000"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pin-workspace">
+      <section class="panel spotlight pin-map-card sticky-col">
+        <div class="panel-head-row">
+          <div class="step">
+            <h2 class="steph pin-card-h">Drop the two plant pins</h2>
+            <p class="muted pin-coords-text" id="p-coords">Click the map to place your plant. Drag either pin to refine.</p>
+          </div>
+          <div class="pinbtns pin-toggle-group">
+            <button type="button" class="chip" id="p-set-exp" aria-pressed="true">My plant <span class="dot exp"></span></button>
+            <button type="button" class="chip" id="p-set-imp" aria-pressed="false">Receiver <span class="dot imp"></span></button>
+          </div>
+        </div>
+        <div id="pmap" role="application" aria-label="Map of Maharashtra. Click to place a pin, drag a pin to move it."></div>
+        <div class="pin-map-footer">
+          <div class="pin-legend">
+            <span><i class="dot exp"></i> Exporter</span>
+            <span><i class="dot imp"></i> Receiver</span>
+            <span><i class="swatch mh"></i> Maharashtra</span>
+            <span><i class="swatch road"></i> Road (truck)</span>
+            <span><i class="swatch train"></i> Rail corridor</span>
+          </div>
+          <div class="pinbtns pin-layer-toggle" id="p-layer-btns">
+            <button type="button" class="chip" id="p-layer-both" aria-pressed="true">Both routes</button>
+            <button type="button" class="chip" id="p-layer-road" aria-pressed="false">Road</button>
+            <button type="button" class="chip" id="p-layer-rail" aria-pressed="false">Train + Truck</button>
           </div>
         </div>
       </section>
 
-      <div class="results-col">
+      <div class="results-col pin-primary-col">
         <section id="p-empty" class="panel emptystate dark-panel spotlight">
           <div class="empty-visual">
             <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="Maharashtra industrial symbiosis visual">
             <img src="{{ url_for('static', filename='img/sugar.jpg') }}" alt="Bio-ethanol and bagasse ash visual">
           </div>
-          <h2>What you get</h2>
-          <ol class="how"><li><b>Distance and mode</b> for your exact pair, road or rail.</li><li><b>Money and CO2 per tonne</b>, with a low/high range, and the distance beyond which it stops paying.</li><li><b>A match score</b> from technical fit, economics, CO2 and use of waste, plus questions to ask the receiver.</li></ol>
+          <h2>Drop two pins on the map to begin</h2>
+          <p class="muted">Or click <b>Try an example</b> above to inspect a Pune cement / Ahmednagar sugar pair immediately.</p>
+          <ol class="how">
+            <li><b>Road &amp; Multimodal Train+Truck:</b> Routed OSRM road route plus nearest railhead transfers (truck to train to truck) when plants are not on a siding.</li>
+            <li><b>Economics &amp; CO₂:</b> Per-tonne or annual total net value, break-even haul distance, and optimistic/pessimistic range.</li>
+            <li><b>Transparency:</b> 4-factor match score, parameter sensitivity table, and Sourced / Estimated / Assumed badges.</li>
+          </ol>
         </section>
+
         <div id="p-result" hidden aria-live="polite">
           <section class="panel hero dark-panel tilt-card spotlight" id="p-hero"></section>
+          <section class="panel spotlight" id="p-routes-panel">
+            <div class="panel-head-row">
+              <h2>Direct road vs Train + Truck transfer</h2>
+              <span class="mono-tag" id="p-routes-rec"></span>
+            </div>
+            <div class="route-compare" id="p-routes"></div>
+          </section>
           <section class="panel spotlight">
-            <h2>Money against distance</h2>
-            <div class="chartbox"><canvas id="p-chart" role="img" aria-label="Net value per tonne against haul distance, with your pair marked"></canvas></div>
+            <div class="panel-head-row">
+              <h2 id="p-chart-title">Money against distance</h2>
+              <div class="pinbtns" id="p-chart-mode">
+                <button type="button" class="chip" id="p-unit-t" aria-pressed="true">Per tonne (₹/t)</button>
+                <button type="button" class="chip" id="p-unit-yr" aria-pressed="false" hidden>Annual total (₹/yr)</button>
+              </div>
+            </div>
+            <div class="chartbox"><canvas id="p-chart" role="img" aria-label="Net value against haul distance, with your pair marked"></canvas></div>
             <p class="muted" id="p-chart-note"></p>
           </section>
-          <section class="panel copper-panel spotlight"><h2>Before you contact them</h2><ul id="p-questions" class="qlist"></ul></section>
-          <section class="panel spotlight"><details id="p-basis"><summary><h2 class="inl">What these numbers are based on</h2></summary><div id="p-basis-body"></div></details></section>
         </div>
+      </div>
+    </div>
+
+    <div class="pin-bottom-grid" id="p-details-row" hidden>
+      <section class="panel spotlight" id="p-sens-panel" hidden>
+        <h2>Sensitivity for your pair</h2>
+        <p class="muted">One-at-a-time change across each input's Low to High range at your pair's haul distance.</p>
+        <div class="tablewrap"><table id="p-sens"></table></div>
+      </section>
+      <div class="pin-side-stack">
+        <section class="panel copper-panel spotlight">
+          <h2>Before you contact them</h2>
+          <ul id="p-questions" class="qlist"></ul>
+        </section>
+        <section class="panel spotlight">
+          <details id="p-basis"><summary><h2 class="inl">What these numbers are based on</h2></summary><div id="p-basis-body"></div></details>
+        </section>
       </div>
     </div>
   </div>
 </main>
 
+<main id="dev-view" class="dev-only">
+  <section class="panel controls spotlight">
+    <h2>Scenario</h2>
+    <div class="grid">
+      <label>Sugar season<select id="season"></select></label>
+      <label>Availability case<select id="case"></select></label>
+      <label>Cost case<select id="cost_case"></select></label>
+      <label>Steel slag year<select id="steel_year"></select></label>
+      <label>Min. compatibility <output id="thr_out">0.50</output><input type="range" id="threshold" min="0.3" max="0.9" step="0.01" value="0.5"></label>
+    </div>
+    <h3>Weights for the weighted-sum method</h3>
+    <div class="grid">
+      <label>Economic <output></output><input type="range" class="w" id="w_economic" min="0" max="1" step="0.05" value="0.3"></label>
+      <label>Utilisation <output></output><input type="range" class="w" id="w_utilisation" min="0" max="1" step="0.05" value="0.3"></label>
+      <label>Transport work <output></output><input type="range" class="w" id="w_transport_work" min="0" max="1" step="0.05" value="0.15"></label>
+      <label>CO2 <output></output><input type="range" class="w" id="w_co2" min="0" max="1" step="0.05" value="0.25"></label>
+    </div>
+    <div class="row">
+      <button id="run">Run live</button>
+      <button id="reset" class="ghost">Load precomputed</button>
+      <span id="status" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="panel spotlight">
+    <h2>Method comparison</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="tablewrap"><table id="cmp"></table></div>
+    <p class="muted" id="nsga_note"></p>
+    <div id="bench_wrap" class="tablewrap"></div>
+  </section>
+
+  <section class="panel spotlight">
+    <h2>Pareto front</h2>
+    <div class="row">
+      <label>X axis<select id="xaxis"></select></label>
+      <label>Y axis<select id="yaxis"></select></label>
+    </div>
+    <div class="chartbox"><canvas id="pareto"></canvas></div>
+    <p class="muted">Dots are non-dominated solutions (NSGA-II, and exact LP weighted-sum front). Diamond markers are the five methods.</p>
+  </section>
+
+  <section class="panel spotlight">
+    <h2>Matches <select id="method"></select></h2>
+    <div id="map"></div>
+    <div class="tablewrap"><table id="flows"></table></div>
+  </section>
+
+  <section class="panel spotlight">
+    <h2>Lanes</h2>
+    <div class="tablewrap"><table id="lanes"></table></div>
+    <h3>Not modelled yet</h3>
+    <ul id="notmod"></ul>
+  </section>
+
+  <section class="panel spotlight">
+    <h2>Sensitivity (one parameter at a time, weighted-sum solution)</h2>
+    <div class="tablewrap"><table id="sens"></table></div>
+  </section>
+
+  <section class="panel spotlight">
+    <h2>Parameters &amp; Provenance</h2>
+    <div class="tablewrap"><table id="params"></table></div>
+  </section>
+
+  <section class="panel spotlight">
+    <h2>Forecasting</h2>
+    <div id="forecast"></div>
+  </section>
+</main>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-top">
-      <span class="display-mini">Industrial Symbiosis Optimiser</span>
-      <span class="mono-tag copper">COLLEGE PROJECT — 2026</span>
+      <span class="display-mini">Industrial Symbiosis Optimiser (V6)</span>
+      <span class="mono-tag copper">GROUP 17 · VIT PUNE · 2026</span>
     </div>
+    <p class="muted foot user-only">Switch to Developer view (top right) for optimisation benchmarks, Pareto fronts, sensitivity tests and provenance tables.</p>
   </div>
 </footer>
 
 <script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
 <script src="{{ url_for('static', filename='vendor/leaflet.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
 <script src="{{ url_for('static', filename='user.js') }}"></script>
 <script src="{{ url_for('static', filename='pin.js') }}"></script>
 <script src="{{ url_for('static', filename='motion.js') }}"></script>

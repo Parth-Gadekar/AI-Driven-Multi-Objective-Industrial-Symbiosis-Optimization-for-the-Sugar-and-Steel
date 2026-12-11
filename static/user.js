@@ -16,13 +16,39 @@
   const chipsFor = (o) => FACTORS.map(([k, label]) => { const v = o.factors[k];
     return v === null ? `<span class="score-chip na" title="Not counted for this material">${label} <b>\u2013</b></span>` : `<span class="score-chip">${label} <b>${num(v * 100, 0)}</b></span>`; }).join("");
   const PRODUCER = { STEEL_RAW: "steel plants", ASH_POZ: "sugar mills", MOL_DIST: "sugar mills" };
-  const STATUS = { PLACEHOLDER: ["Assumed", "PLACEHOLDER"], derived_estimate: ["Estimated", "derived_estimate"], assumption: ["Assumed", "PLACEHOLDER"] };
-  const statusTag = (st) => { const [t, c] = STATUS[st] || ["Sourced", st]; return `<span class="tag ${esc(c)}">${t}</span>`; };
+  const STATUS = { PLACEHOLDER: ["Assumed", "PLACEHOLDER"], derived_estimate: ["Estimated", "derived_estimate"], derived_from_source: ["Estimated", "derived_estimate"], assumption: ["Assumed", "PLACEHOLDER"] };
+  const statusTag = (a) => {
+    const tier = a.tier || (STATUS[a.status] ? STATUS[a.status][0] : "Sourced");
+    const cls = a.tier || a.status || "Sourced";
+    const title = a.basis ? ` title="${esc(a.basis)}"` : "";
+    return `<span class="tag ${esc(cls)}"${title}>${esc(tier)}</span>`;
+  };
+  const confSummary = (c) => {
+    const parts = [];
+    if (c.sourced) parts.push(`${c.sourced} sourced`);
+    if (c.estimated) parts.push(`${c.estimated} estimated`);
+    if (c.assumed) parts.push(`${c.assumed} assumed`);
+    return parts.join(" · ") || `${c.placeholders} assumed`;
+  };
 
   let OPT = null, S = { role: null, material: null, state: null, tonnes: null, season: "2024-25", case: "base" };
   let DATA = null, seq = 0, timer = null, umap = null, ulayer = null, showAll = false;
 
-  /* ------------------------------ single-window init ------------------------------ */
+  /* ------------------------------ mode switch ------------------------------ */
+  function setMode(m, persist = true) {
+    document.body.dataset.mode = m;
+    if ($("mode-user")) $("mode-user").setAttribute("aria-pressed", String(m === "user"));
+    if ($("mode-dev")) $("mode-dev").setAttribute("aria-pressed", String(m === "dev"));
+    if (persist) { try { localStorage.setItem("symbiosis_mode", m); } catch (e) { /* storage may be blocked */ } }
+    try { history.replaceState(null, "", location.pathname + location.search + (m === "dev" ? "#dev" : "")); } catch (e) { /* ignore */ }
+    if (m === "dev" && window.DevMode) { window.DevMode.start(); setTimeout(() => window.DevMode.refresh(), 80); }
+    else if (umap) setTimeout(() => umap.invalidateSize(), 80);
+  }
+  function initialMode() {
+    if (location.hash === "#dev") return "dev";
+    try { const m = localStorage.getItem("symbiosis_mode"); if (m === "dev" || m === "user") return m; } catch (e) { /* ignore */ }
+    return "user";
+  }
 
   /* ------------------------------ form ------------------------------ */
   const role = () => OPT.roles[S.role];
@@ -123,11 +149,18 @@
     const title = out ? (top.same_state ? `Keep it in ${D.you.state}` : `Send it to ${top.state}`)
                       : (top.same_state ? `Source it within ${D.you.state}` : `Source it from ${top.state}`);
     const net = top.net_inr_t;
+    const roleHint = cost
+      ? ""
+      : net >= 0
+      ? ` This leaves about <b>${inr(net)}/t</b> of combined surplus (gate margin ${inr(top.value_inr_t)}/t minus haul ${inr(top.transport_inr_t)}/t) to share between supplier and buyer.`
+      : out
+      ? ` This is the <b>combined pair margin</b> (gate ${inr(top.value_inr_t)}/t minus haul ${inr(top.transport_inr_t)}/t) before any buyer/seller split — shipping this far costs ${inr(-net)}/t above material replacement value unless offset by disposal savings or buyer co-funding.`
+      : ` This is the <b>combined pair margin</b> (gate ${inr(top.value_inr_t)}/t minus haul ${inr(top.transport_inr_t)}/t) before any buyer/seller split — delivered cost exceeds replacement value by ${inr(-net)}/t unless the producer subsidises freight or you value the CO₂ saving.`;
     const econ = cost ? `moving it costs about ${inr(-net)} per tonne`
-      : net >= 0 ? `about ${inr(net)} per tonne after hauling`
-      : `it costs about ${inr(-net)} more per tonne than it earns once hauling is counted`;
+      : net >= 0 ? `combined pair surplus of about ${inr(net)} per tonne after handling and hauling`
+      : `combined pair deficit of about ${inr(-net)} per tonne after handling and hauling`;
     const lead = `${cap(partner)} ${top.same_state ? "in your own state" : "in " + top.state} have the highest match score (${num(top.score, 0)} / 100): ${distPhrase(top)}, ${econ}. ` +
-      `Here ${esc(m.name.toLowerCase())} is used as ${esc(m.use)}.`;
+      `Here ${esc(m.name.toLowerCase())} is used as ${esc(m.use)}.${roleHint}`;
 
     const ann = s.annual;
     const per = planPhrase ? { net: s.avg_net_inr_t, lo: s.avg_net_inr_t_range[0], hi: s.avg_net_inr_t_range[1], co2: s.avg_co2_t_per_t, km: s.avg_km }
@@ -135,8 +168,8 @@
     const sgn = cost ? -1 : 1;
     const range = (lo, hi) => { const a = sgn * lo, b = sgn * hi; return `${inr(Math.min(a, b))} to ${inr(Math.max(a, b))}`; };
     const k1 = ann && planPhrase
-      ? [cost ? "Estimated moving cost" : "Estimated net value", inr(sgn * ann.net_inr), `a year under the national plan${out && ann.moved_t < ann.tonnes * 0.995 ? " for the " + tons(ann.moved_t) + " the plan places" : ""} · range ${range(ann.net_inr_range[0], ann.net_inr_range[1])}`]
-      : [cost ? "Moving cost" : "Net value", inr(sgn * per.net) + " /t", `per tonne, ${planPhrase ? "national plan average" : "top option"} · range ${range(per.lo, per.hi)}`];
+      ? [cost ? "Estimated moving cost" : "Combined pair value", inr(sgn * ann.net_inr), `a year (before supplier/buyer split)${out && ann.moved_t < ann.tonnes * 0.995 ? " for " + tons(ann.moved_t) + " placed" : ""} · range ${range(ann.net_inr_range[0], ann.net_inr_range[1])}`]
+      : [cost ? "Moving cost" : "Combined pair margin", inr(sgn * per.net) + " /t", `before supplier/buyer split (${planPhrase ? "plan avg" : "top option"}) · range ${range(per.lo, per.hi)}`];
     const yr = !!(ann && planPhrase), co2v = yr ? ann.co2_t : per.co2, co2u = yr ? "a year" : "per tonne";
     const k2 = co2v < 0 ? ["CO₂ added by hauling", num(-co2v, yr ? 0 : 2) + " t", co2u + "; no CO₂ saving is counted for this material"]
                         : ["CO₂ avoided", num(co2v, yr ? 0 : 2) + " t", co2u + ", after transport emissions"];
@@ -147,7 +180,7 @@
 
     const c = D.confidence, lvl = c.level;
     const conf = `<span class="badge ${lvl}">Confidence: <b>${cap(lvl)}</b></span> ` +
-      `<span class="muted">${c.placeholders ? c.placeholders + " key input" + (c.placeholders > 1 ? "s are" : " is") + " assumed" : "inputs are mostly sourced"}</span> ` +
+      `<span class="muted">${esc(confSummary(c))}</span> ` +
       `<button type="button" class="linkbtn" id="u-why">see why</button>` +
       ` <span class="badge high" title="Weighted score from four factors (see How is it chosen?)">Match score <b>${num(top.score, 0)} / 100</b></span> <span class="badge" title="How well the material suits this use: chemistry, standards, processing readiness and evidence">Technical fit ${D.compatibility.toFixed(2)} / 1</span>` +
       ` <span class="badge">State-level estimate</span>`;
@@ -162,7 +195,7 @@
     if (out && s.placed_pct < 90) {
       call = s.placed_t <= 0
         ? `The combined national plan does not move any of ${esc(D.you.state)}'s ${esc(m.short)}. The options below still show what each destination would cost you.`
-        : `The national plan places only <b>${num(s.placed_pct, 0)}%</b> of ${esc(D.you.state)}'s ${esc(m.short)} (about ${tons(s.placed_t)} a year). The rest has no modelled home: receivers close by fill up, and farther ones cost more to reach than the material is worth. This depends heavily on the assumed limits under “What these numbers are based on”.`;
+        : `The national plan places only <b>${num(s.placed_pct, 0)}%</b> of ${esc(D.you.state)}'s ${esc(m.short)} (about ${tons(s.placed_t)} a year). The rest has no modelled home: receivers close by fill up, and farther ones cost more to reach than the material is worth. This depends heavily on the limits listed under “What these numbers are based on”.`;
     } else if (!out && ann && ann.shortfall_t > 0) {
       call = `You asked for ${tons(ann.tonnes)}, but only about <b>${tons(s.placed_t)}</b> a year of ${esc(m.short)} reaches ${esc(D.you.state)} under the plan. About ${tons(ann.shortfall_t)} would have to come from elsewhere. Little is produced nearby, and hauling it from far away costs more than it saves.`;
     } else if (!out && s.placed_t <= 0) {
@@ -188,13 +221,14 @@
       return `<article class="opt-card ${o.rank === 1 ? "first" : ""}"><h3><span class="rank">${o.rank}</span>${esc(o.state)}${pill}</h3>
         <span class="muted">${esc(o.hub_city)} hub · ${distPhrase(o)}</span>
         <div class="big ${mo.neg ? "neg" : ""}">${inr(mo.v)} <span class="muted">/ tonne</span></div>
-        <span class="muted">${cost ? "Haul cost" : mo.neg ? "Net loss after hauling" : "Net after hauling"} · range ${inr(mo.lo)} to ${inr(mo.hi)}</span>
+        <span class="muted">${cost ? "Haul cost" : mo.neg ? "Combined pair deficit (before split)" : "Combined pair surplus (before split)"} · range ${inr(mo.lo)} to ${inr(mo.hi)}</span>
         <div class="scorehead"><b>${num(o.score, 0)}</b><span>/ 100 match score</span></div><div class="score-row">${chipsFor(o)}</div>
-        <dl><dt>CO₂ avoided</dt><dd>${num(o.co2_t_per_t, 2)} t per tonne</dd>
+        <dl><dt>${cost ? "Haul breakdown" : "Gate − Haul / t"}</dt><dd>${cost ? inr(o.transport_inr_t) : `${inr(o.value_inr_t)} − ${inr(o.transport_inr_t)}`}</dd>
+        <dt>CO₂ avoided</dt><dd>${num(o.co2_t_per_t, 2)} t per tonne</dd>
         <dt>${capLabel}</dt><dd>${tons(o.partner_size_t)} a year</dd>
         <dt>National plan</dt><dd>${o.plan_t > 0 ? num(o.plan_share_of_moved_pct, 0) + "% of moved tonnes" : "not used"}</dd></dl></article>`;
     }).join("");
-    $("u-all").innerHTML = `<thead><tr><th class="l">#</th><th class="l">State</th><th>Score</th><th>Fit</th><th>Econ.</th><th>CO\u2082</th><th>Use</th><th>Distance</th><th>Mode</th><th>${cost ? "Haul cost /t" : "Net /t"}</th><th>Range /t</th><th>CO₂ /t</th><th>${capLabel}</th><th>Plan share</th></tr></thead><tbody>` +
+    $("u-all").innerHTML = `<thead><tr><th class="l">#</th><th class="l">State</th><th>Score</th><th>Fit</th><th>Econ.</th><th>CO\u2082</th><th>Use</th><th>Distance</th><th>Mode</th><th>${cost ? "Haul cost /t" : "Pair margin /t"}</th><th>Range /t</th><th>CO₂ /t</th><th>${capLabel}</th><th>Plan share</th></tr></thead><tbody>` +
       D.options.map((o) => { const mo = money(o); return `<tr class="${o.plan_t > 0 ? "plan" : ""}"><td class="l">${o.rank}</td><td class="l">${esc(o.state)}</td><td><b>${num(o.score, 0)}</b></td>${FACTORS.map(([k]) => `<td>${o.factors[k] === null ? "\u2013" : num(o.factors[k] * 100, 0)}</td>`).join("")}<td>${num(o.km)} km</td><td>${o.mode}</td>
         <td class="${mo.neg ? "neg" : ""}">${inr(mo.v)}</td><td>${inr(mo.lo)} to ${inr(mo.hi)}</td><td>${num(o.co2_t_per_t, 2)} t</td><td>${tons(o.partner_size_t)}</td><td>${o.plan_t > 0 ? num(o.plan_share_of_moved_pct, 0) + "%" : "–"}</td></tr>`; }).join("") + "</tbody>";
     $("u-all-wrap").hidden = !showAll;
@@ -215,7 +249,7 @@
 
     // ---- questions + basis ----
     $("u-questions").innerHTML = D.questions.map((q) => `<li>${esc(q)}</li>`).join("");
-    const as = c.assumptions.map((a) => `<tr><td class="l">${esc(a.label)}</td><td>${num(a.value, 2)} ${esc(a.unit)}</td><td>${num(a.range[0], 2)} to ${num(a.range[1], 2)}</td><td>${statusTag(a.status)}</td></tr>`).join("");
+    const as = c.assumptions.map((a) => `<tr><td class="l">${esc(a.label)}</td><td>${num(a.value, 2)} ${esc(a.unit)}</td><td>${num(a.range[0], 2)} to ${num(a.range[1], 2)}</td><td>${statusTag(a)}</td><td class="l"><span class="muted">${esc(a.basis || "")}</span></td></tr>`).join("");
     const cb = D.combined, nat = cb.national;
     const how = `<h3 class="inh">How the match score works</h3>
       <p>Every possible partner gets a score from 0 to 100, built from four factors (each 0 to 100) with fixed weights. The highest score is your best match.</p>
@@ -227,13 +261,13 @@
       <p class="muted">Same four factors and weights as the project's first prototype. Routes with technical fit under 0.50 are removed before scoring.</p>
       <p>The <b>national plan</b> behind the last factor looks at many possible arrangements for the whole country and takes the one closest to the best achievable on money, waste reused, haul distance and CO\u2082 at once (found by ${cb.method === "NSGA-II" ? "NSGA-II, a multi-objective search" : "linear programming over many weightings"}). It moves ${tons(nat.utilised_t)} a year, avoids ${num(nat.net_co2_t / 1e6, 2)} million t of CO\u2082 and averages a ${num(nat.mean_haul_km)} km haul.</p>
       <h3 class="inh">What it rests on</h3>`;
-    $("u-basis-body").innerHTML = how + `<p class="assump">${cap(lvl)} confidence: ${c.placeholders} of ${c.assumptions.length} key inputs for ${esc(m.name.toLowerCase())} have no source yet and are assumptions. Replace them with your own plant's numbers before relying on any figure.</p>
-      <div class="tablewrap"><table><thead><tr><th class="l">Input</th><th>Value used</th><th>Range tested</th><th>Status</th></tr></thead><tbody>${as}</tbody></table></div>
+    $("u-basis-body").innerHTML = how + `<p class="assump">${cap(lvl)} confidence for ${esc(m.name.toLowerCase())}: ${esc(confSummary(c))} across ${c.assumptions.length} key inputs. Estimated or assumed inputs should be replaced with your plant's quotes before contracting.</p>
+      <div class="tablewrap"><table><thead><tr><th class="l">Input</th><th>Value used</th><th>Range tested</th><th>Provenance</th><th class="l">Source / Basis</th></tr></thead><tbody>${as}</tbody></table></div>
       <dl class="gloss"><dt>Net per tonne</dt><dd>What the material is worth to the receiver, minus handling cost, minus transport cost. The range comes from low and high cost assumptions for prices and freight.</dd>
       <dt>Technical fit</dt><dd>A 0–1 score for how well the material suits the receiver (chemistry, standards, processing, evidence). Routes below 0.50 are left out.</dd>
-      <dt>CO₂ avoided</dt><dd>Emissions saved by replacing cement or limestone, minus the emissions of hauling it.</dd>
+      <dt>CO₂ avoided</dt><dd>Emissions saved by replacing cement or limestone, minus the emissions of hauling it (RMI &amp; NITI Aayog freight factors).</dd>
       <dt>National plan</dt><dd>One arrangement for every producer and receiver in the country, chosen by weighing money, waste reused, haul distance and CO\u2082 together (see \u201CHow the match score works\u201D).</dd>
-      <dt>State-level</dt><dd>Distances run from one hub city per state to another, not from plant to plant, and a haul inside a state is assumed to be 50 km.</dd></dl>`;
+      <dt>State-level</dt><dd>Distances run from one hub city per state to another, not from plant to plant, and a haul inside a state is assumed to be 50 km. Steel slag defaults to FY 2025-26 national supply (~30 Mt/yr PIB).</dd></dl>`;
   }
 
   /* ------------------------------ map ------------------------------ */
@@ -261,6 +295,9 @@
 
   /* ------------------------------ init ------------------------------ */
   async function init() {
+    if ($("mode-user")) $("mode-user").onclick = () => setMode("user");
+    if ($("mode-dev")) $("mode-dev").onclick = () => setMode("dev");
+    setMode(initialMode(), false);
     try { OPT = await (await fetch("/api/user/options")).json(); } catch (e) { $("u-empty").innerHTML = "<h2>Could not load</h2><p class='muted'>The server did not respond. Please refresh.</p>"; return; }
     $("u-season").innerHTML = OPT.seasons.map((s) => `<option${s === S.season ? " selected" : ""}>${s}</option>`).join("");
     readUrl();

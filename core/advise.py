@@ -14,8 +14,7 @@ same rule Developer mode uses for its "NSGA-II (compromise point)" row.
               to that partner. Cost ranges come from the low / base / high cost cases.
 
 Technical fit (compatibility score) is a gate: routes below the threshold are removed before anything is combined, and
-the score is shown with the result. Everything is state-level and inherits the model's placeholders; the response lists
-which ones matter for the chosen material so the UI can say so.
+the score is shown with the result. Every key input carries its V6 provenance tier (Sourced / Estimated / Assumed).
 """
 from __future__ import annotations
 import json
@@ -36,9 +35,13 @@ LANE_INFO = {
     "STEEL_RAW": {
         "name": "Steel slag", "short": "slag", "use": "a limestone (CaO) substitute in cement raw meal",
         "partner": "cement plants",
-        "params": ["steel_slag_cement_share", "cement_utilisation", "steel_slag_value_inr_per_t", "steel_slag_processing_inr_per_t"],
+        "params": [
+            "steel_slag_cement_share", "cement_utilisation",
+            "steel_slag_value_inr_per_t", "steel_slag_processing_inr_per_t",
+            "co2_road_kg_per_tkm", "co2_rail_kg_per_tkm", "rail_first_last_mile_km",
+        ],
         "questions": [
-            "What limits does the plant's raw-mix design set on MgO and FeO in the slag?",
+            "What limits does the plant's raw-mix design set on MgO (IS 269 max 6%) and FeO in the slag?",
             "Do they take LD slag, EAF slag, or both?",
             "Does the slag need metal recovery, ageing or crushing first, and to what size?",
             "Who pays for loading, transport and storage?",
@@ -46,21 +49,29 @@ LANE_INFO = {
     "ASH_POZ": {
         "name": "Bagasse ash", "short": "ash", "use": "a pozzolan that replaces part of the cement",
         "partner": "cement plants",
-        "params": ["bagasse_ash_cement_share", "cement_utilisation", "bagasse_ash_value_inr_per_t", "bagasse_ash_processing_inr_per_t"],
+        "params": [
+            "bagasse_ash_cement_share", "cement_utilisation", "ash_cement_replacement_ratio",
+            "bagasse_ash_value_inr_per_t", "bagasse_ash_processing_inr_per_t",
+            "co2_road_kg_per_tkm", "co2_rail_kg_per_tkm", "rail_first_last_mile_km",
+        ],
+        "value_note": "Raw mill-gate ash is valued at INR 0-250/t (base INR 125/t) vs INR 200/t estimated drying/grinding cost; viability depends on beneficiation cost or avoided clinker/pond-disposal value.",
         "questions": [
-            "What limits do they set on loss on ignition (unburnt carbon) and silica content?",
-            "Do they take the ash as it comes, or does it need drying or grinding?",
+            "What limits do they set on loss on ignition (unburnt carbon < 6%) and silica content?",
+            "Do they take raw boiler ash, or must it be calcined/dried and ground first?",
             "Is the ash from bagasse only, or mixed with other fuels?",
             "Who pays for loading, transport and storage?",
         ]},
     "MOL_DIST": {
         "name": "Molasses", "short": "molasses", "use": "feedstock for fuel-ethanol distilleries",
         "partner": "distilleries",
-        "params": ["distillery_offtake_share"],
-        "value_note": "The molasses price itself is not counted: it is paid between mill and distillery. The figures show only extra haul cost.",
+        "params": [
+            "distillery_offtake_share", "molasses_price_usd_per_t", "inr_per_usd",
+            "co2_road_kg_per_tkm", "co2_rail_kg_per_tkm", "rail_first_last_mile_km",
+        ],
+        "value_note": "The molasses price itself is not counted: it is paid between mill and distillery. The figures show only extra haul cost. Note: ethanol demand is policy-volatile (ESY 2026-27 restricts cane ethanol to C-heavy molasses).",
         "questions": [
-            "Does the distillery buy by contract or on the spot, and what sugar content (TRS) does it expect?",
-            "Does it have storage capacity for molasses this season?",
+            "Does the distillery buy C-heavy molasses under contract or on the spot, and what sugar content (TRS) does it expect?",
+            "Does it have storage capacity and OMC ethanol allocation for molasses this season?",
             "Who pays for tankers, loading and storage?",
         ]},
 }
@@ -69,11 +80,21 @@ PLAIN = {
     "steel_slag_cement_share": ("Steel slag a cement plant can take", "% of its cement output", 100),
     "bagasse_ash_cement_share": ("Bagasse ash a cement plant can take", "% of its cement output", 100),
     "cement_utilisation": ("How much of cement capacity is in use", "%", 100),
-    "steel_slag_value_inr_per_t": ("Value of slag to the cement plant", "INR per tonne", 1),
+    "ash_cement_replacement_ratio": ("Cement avoided per tonne of beneficiated ash", "t cement / t ash", 1),
+    "steel_slag_value_inr_per_t": ("Value of slag to the cement plant (interim proxy)", "INR per tonne", 1),
     "steel_slag_processing_inr_per_t": ("Cost to crush, age or sort slag", "INR per tonne", 1),
-    "bagasse_ash_value_inr_per_t": ("Value of ash to the cement plant", "INR per tonne", 1),
-    "bagasse_ash_processing_inr_per_t": ("Cost to dry or grind ash", "INR per tonne", 1),
+    "bagasse_ash_value_inr_per_t": ("Raw-ash gate value / fly-ash benchmark", "INR per tonne", 1),
+    "bagasse_ash_processing_inr_per_t": ("Cost to calcine, dry or grind ash", "INR per tonne", 1),
     "distillery_offtake_share": ("Share of molasses that distilleries buy", "%", 100),
+    "molasses_price_usd_per_t": ("Molasses commercial reference price", "USD per tonne", 1),
+    "inr_per_usd": ("USD/INR spot reference rate (FBIL 10 Dec 2026)", "INR per USD", 1),
+    "road_cost_inr_per_tkm": ("Road freight cost", "INR per t-km", 1),
+    "rail_cost_inr_per_tkm": ("Rail freight cost (bulk tariff)", "INR per t-km", 1),
+    "co2_road_kg_per_tkm": ("Road freight emission factor (RMI/NITI)", "g CO2 per t-km", 1000),
+    "co2_rail_kg_per_tkm": ("Rail freight emission factor (RMI/NITI)", "g CO2 per t-km", 1000),
+    "rail_first_last_mile_km": ("Rail first- and last-mile road leg", "km", 1),
+    "steel_slag_cao_fraction": ("CaO fraction of steelmaking slag", "%", 100),
+    "opc_co2_t_per_t": ("Clinker/OPC CO2 intensity avoided", "t CO2 per t cement", 1),
 }
 
 # Which places are folded into each hub state (see core/data.py REGION_TO_NODE / STEEL_STATE_TO_NODE). Keep in sync.
@@ -101,13 +122,13 @@ def _notes(material: str, direction: str) -> dict:
 
 
 @lru_cache(maxsize=32)
-def _net(season: str, case: str, cost_case: str) -> M.Network:
-    return M.build(season, case, cost_case)
+def _net(season: str, case: str, cost_case: str, steel_year: str = D.DEFAULT_STEEL_YEAR) -> M.Network:
+    return M.build(season, case, cost_case, steel_year=steel_year)
 
 
 @lru_cache(maxsize=32)
-def _index(season: str, case: str, cost_case: str) -> dict:
-    n = _net(season, case, cost_case)
+def _index(season: str, case: str, cost_case: str, steel_year: str = D.DEFAULT_STEEL_YEAR) -> dict:
+    n = _net(season, case, cost_case, steel_year)
     return {(int(l), int(s), int(r)): i for i, (l, s, r) in enumerate(zip(n.arc_lane, n.arc_s, n.arc_r))}
 
 
@@ -135,10 +156,10 @@ def _nsga_compromise(net: M.Network, season: str, case: str):
     try:
         d = json.loads(p.read_text())
         sc = d["scenario"]
-        if sc["cost_case"] != "base" or sc["steel_year"] != "2020-21" or abs(sc["threshold"] - net.params.get("compat_threshold")) > 1e-9:
+        if sc["cost_case"] != "base" or sc["steel_year"] != net.steel_year or abs(sc["threshold"] - net.params.get("compat_threshold")) > 1e-9:
             return None
         lane_ix = {l.lane_id: i for i, l in enumerate(net.lanes)}
-        idx = _index(season, case, "base")
+        idx = _index(season, case, "base", net.steel_year)
         x = np.zeros(len(net.arc_km))
         for f in d["methods"]["nsga2_compromise"]["flows"]:
             x[idx[(lane_ix[f["lane"]], net.nodes.index(f["from"]), net.nodes.index(f["to"]))]] += f["tonnes"]
@@ -148,9 +169,9 @@ def _nsga_compromise(net: M.Network, season: str, case: str):
 
 
 @lru_cache(maxsize=16)
-def _plan(season: str, case: str):
+def _plan(season: str, case: str, steel_year: str = D.DEFAULT_STEEL_YEAR):
     """The single combined national plan. Returns (flows, method label, normalised objectives, natural objectives)."""
-    net = _net(season, case, "base")
+    net = _net(season, case, "base", steel_year)
     ideal, nadir, _ = S.payoff(net)
     cands = [(x, "LP front") for x in S.pareto_front_lp(net, ideal, nadir, step=0.1)]
     nx = _nsga_compromise(net, season, case)
@@ -179,19 +200,31 @@ def options(season: str = "2024-25", case: str = "base") -> dict:
             mats.append({"id": m, "name": LANE_INFO[m]["name"], "eligible": bool(l.eligible), "notes": _notes(m, r["direction"]),
                          "states": [n for n, v in zip(net.nodes, vec) if v > 0]})
         roles[rid] = {"label": r["label"], "blurb": r["blurb"], "direction": r["direction"], "materials": mats}
-    return {"roles": roles, "seasons": D.SEASONS, "cases": D.CASES, "compat_threshold": P.get("compat_threshold")}
+    return {"roles": roles, "seasons": D.SEASONS, "cases": D.CASES, "steel_year": net.steel_year,
+            "compat_threshold": P.get("compat_threshold")}
 
 
 def assumptions_block(P, info: dict):
-    """The key inputs behind a material's numbers, with their status, and an overall confidence level."""
+    """The key inputs behind a material's numbers, with their provenance tier and an overall confidence level."""
     assumptions = []
     for p in info["params"]:
         label, unit, mult = PLAIN[p]
-        assumptions.append({"label": label, "value": round(P.get(p) * mult, 2), "unit": unit, "status": P.status(p),
-                            "range": [round(P.get(p, "low") * mult, 2), round(P.get(p, "high") * mult, 2)]})
-    n_ph = sum(a["status"] == "PLACEHOLDER" for a in assumptions)
-    confidence = "low" if n_ph >= 3 else "medium" if n_ph >= 1 or any(a["status"] == "derived_estimate" for a in assumptions) else "high"
-    return assumptions, n_ph, confidence
+        assumptions.append({
+            "parameter": p,
+            "label": label,
+            "value": round(P.get(p) * mult, 3),
+            "unit": unit,
+            "status": P.status(p),
+            "tier": P.tier(p),
+            "source_date": P.source_date(p),
+            "basis": P.basis(p),
+            "range": [round(P.get(p, "low") * mult, 3), round(P.get(p, "high") * mult, 3)],
+        })
+    n_assumed = sum(a["tier"] == "Assumed" for a in assumptions)
+    n_estimated = sum(a["tier"] == "Estimated" for a in assumptions)
+    n_sourced = sum(a["tier"] == "Sourced" for a in assumptions)
+    confidence = "low" if n_assumed >= 3 else "medium" if (n_assumed >= 1 or n_estimated >= 1) else "high"
+    return assumptions, n_assumed, n_estimated, n_sourced, confidence
 
 
 def advise(role: str, state: str, material: str | None = None,
@@ -225,9 +258,9 @@ def advise(role: str, state: str, material: str | None = None,
     mine = net.arc_s if out else net.arc_r
     sel = np.nonzero((net.arc_lane == li) & (mine == si))[0]
     cost_only = abs(lane.value_inr_t - lane.processing_inr_t) < 1e-9
-    x, plan_method, plan_norm, plan_obj = _plan(season, case)
-    nets = {cc: _net(season, case, cc) for cc in D.CASES}
-    idx = {cc: _index(season, case, cc) for cc in D.CASES}
+    x, plan_method, plan_norm, plan_obj = _plan(season, case, net.steel_year)
+    nets = {cc: _net(season, case, cc, net.steel_year) for cc in D.CASES}
+    idx = {cc: _index(season, case, cc, net.steel_year) for cc in D.CASES}
 
     rows = []
     for a in sel:
@@ -289,9 +322,9 @@ def advise(role: str, state: str, material: str | None = None,
                 "co2_t": moved * summary["avg_co2_t_per_t"],
                 "split": [{"state": r["state"], "tonnes": moved * r["plan_share_of_moved_pct"] / 100} for r in plan]}
 
-    assumptions, n_ph, confidence = assumptions_block(net.params, info)
+    assumptions, n_assumed, n_estimated, n_sourced, confidence = assumptions_block(net.params, info)
     return {
-        "request": {"role": role, "state": state, "material": material, "tonnes": tonnes, "season": season, "case": case},
+        "request": {"role": role, "state": state, "material": material, "tonnes": tonnes, "season": season, "case": case, "steel_year": net.steel_year},
         "direction": R["direction"], "material": {"id": material, "name": info["name"], "short": info["short"], "use": info["use"],
                                                   "partner": info["partner"], "value_note": info.get("value_note"),
                                                   "cost_only": cost_only},
@@ -299,7 +332,8 @@ def advise(role: str, state: str, material: str | None = None,
         "you": {"state": state, "hub_city": net.hub[si], "ll": [float(net.lat[si]), float(net.lon[si])],
                 "note": _notes(material, R["direction"]).get(state)},
         "summary": summary, "plan": plan, "options": rows,
-        "confidence": {"level": confidence, "placeholders": n_ph, "assumptions": assumptions},
+        "confidence": {"level": confidence, "placeholders": n_assumed, "assumed": n_assumed,
+                       "estimated": n_estimated, "sourced": n_sourced, "assumptions": assumptions},
         "questions": info["questions"],
         "combined": {"method": plan_method, "distance_from_ideal": round(float(np.linalg.norm(plan_norm)), 3),
                      "national": {"net_benefit_inr": float(plan_obj[0]), "utilised_t": float(plan_obj[1]),

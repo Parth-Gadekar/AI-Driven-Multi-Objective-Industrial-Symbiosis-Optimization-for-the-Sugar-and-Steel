@@ -1,4 +1,4 @@
-/* Frontend for the Industrial Symbiosis Optimiser. Plain JS + Chart.js + Leaflet. */
+/* Developer mode for the Industrial Symbiosis Optimiser (V6). Plain JS + Chart.js + Leaflet. */
 const $ = (id) => document.getElementById(id);
 const fmt = (v, d = 0) => (v === null || v === undefined || isNaN(v)) ? "-" : Number(v).toLocaleString("en-IN", { maximumFractionDigits: d });
 const cr = (inr) => (inr / 1e7);                         // INR -> crore
@@ -23,6 +23,7 @@ async function init() {
   META = await (await fetch("/api/meta")).json();
   META.seasons.forEach((s) => $("season").add(new Option(s, s, false, s === "2024-25")));
   META.cases.forEach((c) => { $("case").add(new Option(c, c, false, c === "base")); $("cost_case").add(new Option(c, c, false, c === "base")); });
+  (META.steel_years || ["2020-21", "2024-25", "2025-26"]).forEach((y) => $("steel_year").add(new Option(y, y, false, y === (META.default_steel_year || "2025-26"))));
   AXKEYS.forEach((k) => { $("xaxis").add(new Option(AX[k].label, k, false, k === "transport_work_tkm")); $("yaxis").add(new Option(AX[k].label, k, false, k === "waste_utilised_t")); });
   META.methods.forEach((m) => $("method").add(new Option(META.labels[m], m, false, m === "nsga2_compromise")));
   document.querySelectorAll(".w").forEach((s) => { const o = s.parentElement.querySelector("output"); const u = () => (o.textContent = Number(s.value).toFixed(2)); s.oninput = u; u(); });
@@ -30,7 +31,7 @@ async function init() {
   $("run").onclick = runLive; $("reset").onclick = loadPre;
   ["xaxis", "yaxis"].forEach((i) => ($(i).onchange = drawPareto));
   $("method").onchange = drawMatches;
-  renderParams(); loadSens(); loadForecast();
+  renderParams(); loadSens(); loadForecast(); loadBench();
   await loadPre();
 }
 
@@ -38,14 +39,14 @@ async function loadPre() {
   $("status").textContent = "Loading precomputed result...";
   const r = await fetch(`/api/result?season=${$("season").value}&case=${$("case").value}`);
   if (!r.ok) { $("status").textContent = "No precomputed result for this selection. Press Run live."; return; }
-  RES = await r.json(); $("status").textContent = `Precomputed (${RES.nsga2.pop} x ${RES.nsga2.gens} NSGA-II). Cost case, threshold and weights shown are the defaults.`; render();
+  RES = await r.json(); $("status").textContent = `Precomputed (${RES.nsga2.pop} x ${RES.nsga2.gens} NSGA-II, steel year ${RES.scenario.steel_year}). Cost case, threshold and weights shown are defaults.`; render();
 }
 
 async function runLive() {
   const btn = $("run"); btn.disabled = true; $("status").textContent = "Running baselines, LP front and NSGA-II...";
   const body = { season: $("season").value, case: $("case").value, cost_case: $("cost_case").value, steel_year: $("steel_year").value,
     threshold: Number($("threshold").value), weights: { economic: +$("w_economic").value, utilisation: +$("w_utilisation").value, transport_work: +$("w_transport_work").value, co2: +$("w_co2").value },
-    nsga: true, pop: 100, gens: 100 };
+    nsga: true, pop: 120, gens: 150 };
   try {
     const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json(); if (!r.ok) throw new Error(j.error || "run failed");
@@ -67,9 +68,23 @@ function renderCompare() {
   const n = RES.nsga2, k = M.nsga2_compromise ? M.nsga2_compromise.summary : M.weighted_sum.summary;
   $("kpis").innerHTML = [["Utilised", fmt(k.utilised_pct_of_supply, 1) + "%", "of eligible supply"], ["Waste moved", fmt(k.utilised_t / 1e6, 2) + " Mt", "per year"],
     ["Net benefit", "INR " + fmt(cr(k.net_benefit_inr), 0) + " cr", "after transport"], ["Mean haul", fmt(k.mean_haul_km, 0) + " km", "tonne-weighted"], ["Net CO2 avoided", fmt(k.net_co2_t / 1e6, 2) + " Mt", "after transport"]]
-    .map((x) => `<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join("");
-  $("nsga_note").textContent = (n ? `NSGA-II front: ${n.front_size} solutions; hypervolume ${(n.hv_ratio_vs_lp * 100).toFixed(0)}% of the LP weighted-sum reference (above 100% means NSGA-II covers gaps the coarse weight grid misses). ` : "") +
+    .map((x) => `<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join("");
+  $("nsga_note").textContent = (n ? `NSGA-II front: ${n.front_size} solutions; hypervolume ${(n.hv_ratio_vs_lp * 100).toFixed(1)}% of the LP weighted-sum reference (above 100% means NSGA-II covers gaps the coarse weight grid misses). ` : "") +
     "* = best of the five on that column. Highlighted row is the NSGA-II compromise (closest to the ideal point). All objectives are linear, so each LP solution is exactly optimal for its weights.";
+}
+
+async function loadBench() {
+  try {
+    const r = await fetch("/api/benchmark");
+    if (!r.ok) return;
+    const j = await r.json();
+    const rows = (j.benchmarks || []).map((b) => {
+      const s = b.nsga2_summary;
+      return `<tr><td class="l">${b.scenario.season} ${b.scenario.case}</td><td>${b.seeds.length}</td><td>${(s.hv_ratio_mean * 100).toFixed(2)}%</td><td>${(s.hv_ratio_std * 100).toFixed(2)}%</td><td>${(s.hv_ratio_min * 100).toFixed(2)}%–${(s.hv_ratio_max * 100).toFixed(2)}%</td><td>${s.compromise_dist_mean.toFixed(4)} vs ${b.lp_reference.compromise_dist_ideal.toFixed(4)}</td><td>${s.feasible_pct.toFixed(0)}%</td></tr>`;
+    }).join("");
+    $("bench_wrap").innerHTML = `<h3>Multi-seed NSGA-II vs LP benchmark (pop ${j.benchmarks[0].pop}, gens ${j.benchmarks[0].gens})</h3>` +
+      `<table><thead><tr><th class="l">Scenario</th><th>Seeds</th><th>HV / LP mean</th><th>HV / LP std</th><th>HV / LP range</th><th>Compromise dist (NSGA vs LP)</th><th>Feasible</th></tr></thead><tbody>${rows}</tbody></table>`;
+  } catch (e) { /* optional */ }
 }
 
 function drawPareto() {
@@ -107,23 +122,31 @@ function renderLanes() {
 }
 
 function renderParams() {
-  setTable("params", ["Parameter", "Base", "Low", "High", "Unit", "Status", "Basis"],
-    META.params.map((p) => ({ cells: [p.parameter, p.base, p.low, p.high, p.unit, `<span class="tag ${p.status}">${p.status}</span>`, `<span class="muted">${p.basis}</span>`] })));
+  setTable("params", ["Parameter", "Base", "Low", "High", "Unit", "Provenance", "Date", "Basis"],
+    META.params.map((p) => ({ cells: [p.parameter, p.base, p.low, p.high, p.unit, `<span class="tag ${p.tier || p.status}">${p.tier || p.status}</span>`, p.source_date || "-", `<span class="muted">${p.basis}</span>`] })));
 }
 
 async function loadSens() {
   const rows = await (await fetch("/api/sensitivity")).json();
   if (!rows.length) { $("sens").innerHTML = "<caption>Run scripts/precompute.py to generate.</caption>"; return; }
   rows.sort((a, b) => Math.abs(b.d_util_pct) + Math.abs(b.d_benefit_inr) / 1e9 - Math.abs(a.d_util_pct) - Math.abs(a.d_benefit_inr) / 1e9);
-  setTable("sens", ["Parameter", "Status", "Setting", "Value", "Change in utilised %", "Change in net benefit (INR crore)", "Change in net CO2 (Mt)"],
-    rows.slice(0, 16).map((r) => ({ cells: [r.parameter, `<span class="tag ${r.status}">${r.status}</span>`, r.setting, r.value, fmt(r.d_util_pct, 1), fmt(cr(r.d_benefit_inr), 1), fmt(r.d_co2_t / 1e6, 3)] })), 2);
+  setTable("sens", ["Parameter", "Provenance", "Setting", "Value", "Change in utilised %", "Change in net benefit (INR crore)", "Change in net CO2 (Mt)"],
+    rows.slice(0, 16).map((r) => ({ cells: [r.parameter, `<span class="tag ${r.tier || r.status}">${r.tier || r.status}</span>`, r.setting, r.value, fmt(r.d_util_pct, 1), fmt(cr(r.d_benefit_inr), 1), fmt(r.d_co2_t / 1e6, 3)] })), 2);
 }
 
 async function loadForecast() {
   const f = await (await fetch("/api/forecast")).json();
-  $("forecast").innerHTML = f.map((s) => s.status === "ok"
-    ? `<p><b>${s.series}</b>: model ${s.model_used} (beats naive on backtest: ${s.beats_naive}). Forecast: ${s.forecast.map((v) => fmt(v, 1)).join(", ")}</p>`
-    : `<p><b>${s.series}</b>: <span class="tag PLACEHOLDER">${s.status}</span> ${s.n_points !== undefined ? `${s.n_points} points available, ${s.needed} needed for a backtest.` : ""} Add a longer series to <code>data/history_${s.series}.csv</code>.</p>`).join("");
+  $("forecast").innerHTML = f.map((s) => {
+    if (s.status === "ok") {
+      const ratio = s.backtest.mae_vs_naive[s.model_used];
+      const mae = s.backtest.mae[s.model_used];
+      const yrs = s.forecast_years || [];
+      const fcTxt = s.forecast.map((v, idx) => `${yrs[idx] || ("+" + (idx + 1))}: <b>${fmt(v, 2)} Mt</b>`).join(" · ");
+      const miss = s.missing_years && s.missing_years.length ? ` (missing year ${s.missing_years.join(", ")} left blank, not interpolated)` : "";
+      return `<p><b>${s.series}</b> <span class="tag Sourced">ok (${s.n_points} pts)</span>: model <b>${s.model_used}</b> (backtest MAE ${fmt(mae, 2)} Mt, ${fmt(ratio * 100, 1)}% of naive; beats naive: ${s.beats_naive}). Forecast: ${fcTxt}.${miss}</p>`;
+    }
+    return `<p><b>${s.series}</b>: <span class="tag PLACEHOLDER">${s.status}</span> ${s.n_points !== undefined ? `${s.n_points} points available, ${s.needed} needed for a backtest.` : ""} Add a longer series to <code>data/history_${s.series}.csv</code>.</p>`;
+  }).join("");
 }
 
 window.DevMode = { started: false,

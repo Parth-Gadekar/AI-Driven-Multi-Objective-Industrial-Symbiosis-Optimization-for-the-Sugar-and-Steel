@@ -49,14 +49,22 @@ def forecast_series(name: str, horizon: int = 2) -> dict:
     p = DATA / f"history_{name}.csv"
     if not p.exists():
         return {"series": name, "status": "no_history_file"}
-    df = pd.read_csv(p).dropna(subset=["value"]).sort_values("year")
+    raw = pd.read_csv(p).sort_values("year")
+    missing_years = [int(yr) for yr in raw[raw["value"].isna()]["year"].tolist()]
+    df = raw.dropna(subset=["value"])
     y = df.value.to_numpy(float)
     if len(y) < MIN_POINTS:
-        return {"series": name, "status": "insufficient_history", "n_points": int(len(y)), "needed": MIN_POINTS}
+        return {"series": name, "status": "insufficient_history", "n_points": int(len(y)),
+                "needed": MIN_POINTS, "missing_years": missing_years}
     bt = backtest(y)
     best = bt["mae_vs_naive"].drop("naive").idxmin()
     ok = bool(bt.loc[best, "mae_vs_naive"] < 1.0)
     use = best if ok else "naive"
     fc = MODELS[use](y, horizon)
-    return {"series": name, "status": "ok", "n_points": int(len(y)), "backtest": bt.round(4).to_dict(), "model_used": use,
-            "beats_naive": ok, "last_year": int(df.year.iloc[-1]), "forecast": [float(v) for v in fc]}
+    last_year = int(df.year.iloc[-1])
+    return {"series": name, "status": "ok", "n_points": int(len(y)),
+            "missing_years": missing_years,
+            "backtest": bt.round(4).to_dict(), "model_used": use,
+            "beats_naive": ok, "last_year": last_year,
+            "forecast_years": [last_year + i for i in range(1, horizon + 1)],
+            "forecast": [float(v) for v in fc]}

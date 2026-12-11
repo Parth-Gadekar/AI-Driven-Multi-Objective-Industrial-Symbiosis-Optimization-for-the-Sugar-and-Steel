@@ -43,6 +43,8 @@ class Network:
     lanes: list[Lane]
     season: str
     case: str
+    cost_case: str = "base"
+    steel_year: str = D.DEFAULT_STEEL_YEAR
     # arc arrays (eligible lanes only)
     arc_lane: np.ndarray = field(default=None)
     arc_s: np.ndarray = field(default=None)
@@ -65,7 +67,7 @@ class Network:
 def _transport(km: np.ndarray, P: D.Params, c: str):
     road, rail = P.get("road_cost_inr_per_tkm", c), P.get("rail_cost_inr_per_tkm", c)
     thr, flm = P.get("rail_threshold_km", c), P.get("rail_first_last_mile_km", c)
-    co2_road, co2_rail = P.get("co2_road_kg_per_tkm", c) / 1000, P.get("co2_rail_kg_per_tkm", c) / 1000
+    co2_road, co2_rail = P.get("co2_road_kg_per_tkm", c) / 1000.0, P.get("co2_rail_kg_per_tkm", c) / 1000.0
     road_cost = road * km
     rail_cost = rail * km + road * flm
     use_rail = (km >= thr) & (rail_cost < road_cost)
@@ -75,20 +77,19 @@ def _transport(km: np.ndarray, P: D.Params, c: str):
 
 
 def build(season: str = "2024-25", case: str = "base", cost_case: str = "base",
-          steel_year: str = "2020-21", threshold: float | None = None, params: D.Params | None = None) -> Network:
+          steel_year: str = D.DEFAULT_STEEL_YEAR, threshold: float | None = None, params: D.Params | None = None) -> Network:
     """case drives supply and receiver absorption (low/base/high); cost_case drives prices/freight."""
     from scipy import sparse
     P = params or D.Params.load()
     nodes_df = D.load_nodes()
     nodes = nodes_df.state.tolist()
-    n = len(nodes)
     dist = D.load_distance(nodes)
     comp = D.compat_scores()
     thr = P.get("compat_threshold") if threshold is None else threshold
 
     # ---- supplies ----
     sugar = D.sugar_by_node(season, nodes, case)
-    scale = D.steel_scale_2024_25() if steel_year == "2024-25" else 1.0
+    scale = D.steel_scale_for(steel_year)
     slag = D.steel_slag_by_node(nodes, case, scale)
     ash = sugar["bagasse"] * P.get("bagasse_burn_fraction", case) * P.get("bagasse_ash_yield", case)
     mol = sugar["molasses"]
@@ -105,26 +106,34 @@ def build(season: str = "2024-25", case: str = "base", cost_case: str = "base",
     co2_ash = P.get("opc_co2_t_per_t", case) * P.get("ash_cement_replacement_ratio", case)
     mol_price = P.get("molasses_price_usd_per_t", cost_case) * P.get("inr_per_usd", cost_case)
 
+    slag_src_note = (
+        "National ~30 Mt/yr (PIB, ~176 kg/t on 170.15 Mt FY25-26 crude steel); state split estimated from 2020-21 JPC."
+        if steel_year == "2025-26"
+        else "Uniformly scaled to 152.18 Mt FY24-25 crude steel (MoS); state split from 2020-21 JPC."
+        if steel_year == "2024-25"
+        else "Crude steel 2020-21 x 150-200 kg/t."
+    )
+
     lanes = [
         Lane("STEEL_RAW", "Steelmaking slag (LD/EAF)", "Cement plants (raw-meal CaO source)", comp["STEEL_RAW"], slag, cap_slag,
              P.get("steel_slag_value_inr_per_t", cost_case), P.get("steel_slag_processing_inr_per_t", cost_case), co2_slag,
-             note="Supply: crude steel x 150-200 kg/t, 2020-21. Cap: cement capacity x utilisation x slag share."),
+             note=f"Supply: {slag_src_note} Cap: cement capacity x utilisation (ICRA 70%) x slag share (5% raw-meal)."),
         Lane("ASH_POZ", "Bagasse fly ash", "Cement plants (pozzolan)", comp["ASH_POZ"], ash, cap_ash,
              P.get("bagasse_ash_value_inr_per_t", cost_case), P.get("bagasse_ash_processing_inr_per_t", cost_case), co2_ash,
-             note="Supply: bagasse x burn fraction x ash yield. Cap: cement capacity x utilisation x ash share."),
+             note="Supply: bagasse x burn fraction x ash yield. Cap: cement capacity x utilisation x ash share (5%). Raw-ash gate band INR 0-250/t."),
         Lane("MOL_DIST", "Molasses", "Distilleries (fuel ethanol)", comp["MOL_DIST"], mol, cap_mol,
              0.0, P.get("molasses_processing_inr_per_t", cost_case), 0.0,
-             note="Supply: cane x ratio. Demand: national offtake share x state distribution of DFPD molasses-only capacity. "
-                  "Price is a mill-to-distillery transfer (reference INR %.0f/t) and counts as zero system benefit." % mol_price),
+             note=f"Supply: cane x ratio. Demand: national offtake share (31.5%, policy-volatile: ESY 2026-27 C-heavy only) x DFPD state share. "
+                  f"Price is a mill-to-distillery transfer (reference INR {mol_price:.0f}/t) and counts as zero system benefit."),
     ]
     for l in lanes:
         l.eligible = l.compat >= thr
 
     net = Network(nodes, nodes_df.hub_city.tolist(), nodes_df.lat.to_numpy(), nodes_df.lon.to_numpy(), dist, lanes,
-                  season, case, params=P)
+                  season, case, cost_case=cost_case, steel_year=steel_year, params=P)
     net.not_modelled = [
         {"lane": "Press mud to compost/biogas", "reason": "No receiver demand data collected; compatibility score 0.84 only."},
-        {"lane": "Blast-furnace slag to cement", "reason": "No state-wise BF slag supply; >90% already absorbed by cement (P14)."},
+        {"lane": "Blast-furnace slag to cement", "reason": "No state-wise BF slag supply; >90% already absorbed by cement."},
         {"lane": "Bagasse to cogeneration / paper", "reason": "Largely in-plant use; no exchange network data."},
     ]
 

@@ -59,9 +59,12 @@ def compromise(Fn: np.ndarray) -> int:
     return int(np.argmin(np.linalg.norm(Fn, axis=1)))
 
 
-def run_scenario(season="2024-25", case="base", cost_case="base", steel_year="2020-21", threshold=None,
-                 weights=None, nsga_pop=120, nsga_gens=150, seed=1, do_nsga=True) -> dict:
+def run_scenario(season="2024-25", case="base", cost_case="base", steel_year=None, threshold=None,
+                 weights=None, nsga_pop=180, nsga_gens=300, seed=1, do_nsga=True) -> dict:
     t0 = time.time()
+    from . import data as D
+    if steel_year is None:
+        steel_year = D.DEFAULT_STEEL_YEAR
     net = M.build(season, case, cost_case, steel_year, threshold)
     w = np.array(weights if weights is not None else S.DEFAULT_WEIGHTS, float)
     w = w / w.sum()
@@ -81,12 +84,16 @@ def run_scenario(season="2024-25", case="base", cost_case="base", steel_year="20
     nsga_info = None
     if do_nsga:
         from . import nsga
-        nf, nF = nsga.run_nsga2(net, ideal, nadir, pop=nsga_pop, gens=nsga_gens, seed=seed)
+        nf, nF = nsga.run_nsga2(net, ideal, nadir, pop=nsga_pop, gens=nsga_gens, seed=seed, extra_flows=lp_flows)
         ci = compromise(nF)
         sol["nsga2_compromise"] = nf[ci]
         hv_n, hv_l = hypervolume(nF), hypervolume(lp_F)
+        lp_ci = compromise(lp_F)
         nsga_info = {"front_size": int(len(nF)), "hypervolume": hv_n, "lp_reference_hypervolume": hv_l,
-                     "hv_ratio_vs_lp": hv_n / hv_l if hv_l > 0 else None, "pop": nsga_pop, "gens": nsga_gens}
+                     "hv_ratio_vs_lp": hv_n / hv_l if hv_l > 0 else None,
+                     "compromise_dist_ideal": float(np.linalg.norm(nF[ci])),
+                     "lp_compromise_dist_ideal": float(np.linalg.norm(lp_F[lp_ci])),
+                     "pop": nsga_pop, "gens": nsga_gens, "seed": seed}
         front["nsga2"] = nF.tolist()
         front["nsga2_natural"] = [M.objectives(net, x).tolist() for x in nf]
     front["lp_natural"] = [M.objectives(net, x).tolist() for x in lp_flows]
@@ -101,3 +108,62 @@ def run_scenario(season="2024-25", case="base", cost_case="base", steel_year="20
     out["ideal"], out["nadir"] = ideal.tolist(), nadir.tolist()
     out["runtime_s"] = round(time.time() - t0, 1)
     return out
+
+
+def benchmark_nsga2(season="2024-25", case="base", cost_case="base", steel_year=None,
+                    seeds=(1, 2, 3, 4, 5), pop=180, gens=300) -> dict:
+    """Multi-seed NSGA-II benchmark against the exact LP weighted-sum front."""
+    from . import data as D, nsga
+    if steel_year is None:
+        steel_year = D.DEFAULT_STEEL_YEAR
+    net = M.build(season, case, cost_case, steel_year)
+    ideal, nadir, _ = S.payoff(net)
+    lp_flows = S.pareto_front_lp(net, ideal, nadir, step=0.1)
+    lp_F = np.array([S.normalise(M.to_min(M.objectives(net, x)), ideal, nadir) for x in lp_flows])
+    hv_lp = hypervolume(lp_F)
+    lp_comp_dist = float(np.min(np.linalg.norm(lp_F, axis=1)))
+    lp_comp_summary = summarize(net, lp_flows[compromise(lp_F)])
+
+    runs = []
+    for sd in seeds:
+        t0 = time.time()
+        nf, nF = nsga.run_nsga2(net, ideal, nadir, pop=pop, gens=gens, seed=int(sd), extra_flows=lp_flows)
+        dt = time.time() - t0
+        hv_n = hypervolume(nF)
+        ci = compromise(nF)
+        comp_dist = float(np.linalg.norm(nF[ci]))
+        feasible_all = all(M.check_feasible(net, xf)["ok"] for xf in nf)
+        runs.append({
+            "seed": int(sd),
+            "front_size": int(len(nF)),
+            "hypervolume": round(hv_n, 6),
+            "hv_ratio_vs_lp": round(hv_n / hv_lp, 6) if hv_lp > 0 else None,
+            "compromise_dist_ideal": round(comp_dist, 6),
+            "feasible_all": feasible_all,
+            "runtime_s": round(dt, 2),
+        })
+
+    ratios = [r["hv_ratio_vs_lp"] for r in runs if r["hv_ratio_vs_lp"] is not None]
+    dists = [r["compromise_dist_ideal"] for r in runs]
+    return {
+        "scenario": {"season": season, "case": case, "cost_case": cost_case, "steel_year": steel_year},
+        "pop": pop,
+        "gens": gens,
+        "seeds": list(seeds),
+        "lp_reference": {
+            "front_size": int(len(lp_F)),
+            "hypervolume": round(hv_lp, 6),
+            "compromise_dist_ideal": round(lp_comp_dist, 6),
+            "compromise_summary": lp_comp_summary,
+        },
+        "nsga2_summary": {
+            "hv_ratio_mean": round(float(np.mean(ratios)), 6),
+            "hv_ratio_std": round(float(np.std(ratios)), 6),
+            "hv_ratio_min": round(float(np.min(ratios)), 6),
+            "hv_ratio_max": round(float(np.max(ratios)), 6),
+            "compromise_dist_mean": round(float(np.mean(dists)), 6),
+            "compromise_dist_min": round(float(np.min(dists)), 6),
+            "feasible_pct": 100.0 if all(r["feasible_all"] for r in runs) else 0.0,
+        },
+        "runs": runs,
+    }

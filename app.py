@@ -1,12 +1,13 @@
-"""Flask app for the Industrial Symbiosis optimiser (state-level, real datasets).
+"""Flask app for the Industrial Symbiosis optimiser (V6: state-level, audit-updated datasets).
 
-  GET  /                      UI
-  GET  /api/meta              seasons, cases, lanes, parameter table, items not modelled
+  GET  /                      UI (User mode: Match by state & Pin to pin; Developer mode: #dev)
+  GET  /api/meta              seasons, cases, steel_years, lanes, parameter table with provenance tiers
   GET  /api/result            precomputed scenario  (?season=2024-25&case=base)
   POST /api/run               run any scenario live (baselines + LP front + NSGA-II)
   GET  /api/sensitivity       one-at-a-time parameter sensitivity table
-  GET  /api/forecast          forecast status for cane crushed and crude steel
-  GET  /api/user/options      user mode: roles, by-products, states and priorities for the form
+  GET  /api/benchmark         multi-seed NSGA-II vs LP hypervolume benchmark results
+  GET  /api/forecast          forecast backtest status for cane crushed and crude steel
+  GET  /api/user/options      user mode: roles, by-products, states for the form
   GET  /api/user/advice       user mode: ranked destinations or sources for one plant
                               (?role=&material=&state=&tonnes=&season=&case=)
   GET  /api/pin/meta          pin-to-pin (Maharashtra pilot): materials, bounding box
@@ -33,14 +34,36 @@ def index():
 @app.route("/api/meta")
 def meta():
     P = D.Params.load()
-    params = [{"parameter": k, "base": float(r.base), "low": float(r.low), "high": float(r.high), "unit": r.unit,
-               "status": r.status, "basis": r.basis} for k, r in P.table.iterrows()]
+    params = [
+        {
+            "parameter": k,
+            "base": float(r.base),
+            "low": float(r.low),
+            "high": float(r.high),
+            "unit": r.unit,
+            "status": r.status,
+            "tier": P.tier(k),
+            "source_date": P.source_date(k),
+            "basis": r.basis,
+        }
+        for k, r in P.table.iterrows()
+    ]
     net = M.build("2024-25", "base")
-    return jsonify({"seasons": D.SEASONS, "cases": D.CASES, "params": params, "methods": R.METHODS, "labels": R.LABELS,
-                    "lanes": [{"lane_id": l.lane_id, "material": l.material, "receiver": l.receiver, "compat": round(l.compat, 3)}
-                              for l in net.lanes],
-                    "not_modelled": net.not_modelled,
-                    "steel_scale_2024_25": round(D.steel_scale_2024_25(), 3)})
+    return jsonify({
+        "version": "v6",
+        "seasons": D.SEASONS,
+        "cases": D.CASES,
+        "steel_years": D.STEEL_YEARS,
+        "default_steel_year": D.DEFAULT_STEEL_YEAR,
+        "params": params,
+        "methods": R.METHODS,
+        "labels": R.LABELS,
+        "lanes": [{"lane_id": l.lane_id, "material": l.material, "receiver": l.receiver, "compat": round(l.compat, 3)}
+                  for l in net.lanes],
+        "not_modelled": net.not_modelled,
+        "steel_scale_2024_25": round(D.steel_scale_2024_25(), 3),
+        "steel_scale_2025_26": round(D.steel_scale_2025_26(), 3),
+    })
 
 
 @app.route("/api/result")
@@ -62,9 +85,11 @@ def _run_cached(key: str):
 def run():
     b = request.get_json(force=True, silent=True) or {}
     try:
-        season, case, cost_case = b.get("season", "2024-25"), b.get("case", "base"), b.get("cost_case", "base")
-        steel_year = b.get("steel_year", "2020-21")
-        if season not in D.SEASONS or case not in D.CASES or cost_case not in D.CASES or steel_year not in ("2020-21", "2024-25"):
+        season = b.get("season", "2024-25")
+        case = b.get("case", "base")
+        cost_case = b.get("cost_case", "base")
+        steel_year = b.get("steel_year", D.DEFAULT_STEEL_YEAR)
+        if season not in D.SEASONS or case not in D.CASES or cost_case not in D.CASES or steel_year not in D.STEEL_YEARS:
             raise ValueError("bad season/case/cost_case/steel_year")
         thr = b.get("threshold")
         thr = None if thr is None else float(thr)
@@ -74,7 +99,8 @@ def run():
             if min(w) < 0 or sum(w) <= 0:
                 raise ValueError("weights must be >= 0 and not all zero")
         do_nsga = bool(b.get("nsga", True))
-        pop, gens = int(min(max(b.get("pop", 100), 20), 200)), int(min(max(b.get("gens", 100), 10), 300))
+        pop = int(min(max(b.get("pop", 120), 20), 250))
+        gens = int(min(max(b.get("gens", 150), 10), 350))
     except (ValueError, TypeError, KeyError) as e:
         return jsonify({"error": str(e)}), 400
     key = json.dumps({"season": season, "case": case, "cost_case": cost_case, "steel_year": steel_year, "threshold": thr,
@@ -89,6 +115,14 @@ def sensitivity():
         return jsonify([])
     import pandas as pd
     return jsonify(pd.read_csv(p).to_dict("records"))
+
+
+@app.route("/api/benchmark")
+def benchmark():
+    p = RESULTS / "nsga2_benchmark.json"
+    if not p.exists():
+        return jsonify({"error": "no benchmark file; run scripts/precompute.py"}), 404
+    return app.response_class(p.read_text(), mimetype="application/json")
 
 
 @app.route("/api/user/options")
@@ -120,9 +154,12 @@ def pin_analyse():
     a = request.args
     try:
         num = lambda k: float(a[k]) if a.get(k) not in (None, "") else None
-        res = PIN.analyse(a.get("material", ""), (num("exp_lat"), num("exp_lon")), (num("imp_lat"), num("imp_lon")),
-                          tonnes=num("tonnes"), importer_capacity_t=num("capacity"), road_km=num("road_km"),
-                          season=a.get("season", "2024-25"), case=a.get("case", "base"))
+        res = PIN.analyse(
+            a.get("material", ""), (num("exp_lat"), num("exp_lon")), (num("imp_lat"), num("imp_lon")),
+            tonnes=num("tonnes"), importer_capacity_t=num("capacity"), road_km=num("road_km"),
+            first_mile_road_km=num("rail_first_km"), last_mile_road_km=num("rail_last_km"),
+            season=a.get("season", "2024-25"), case=a.get("case", "base"),
+        )
     except (ValueError, TypeError) as e:
         return jsonify({"error": str(e)}), 400
     return jsonify(res)

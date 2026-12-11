@@ -1,0 +1,601 @@
+code,name,region,lat,lon,railway,category,sttntype,source,tier,node_id
+AAK,Ankaikilla,Bsl,20.18064,74.43999,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,515
+ABH,Ambernath,Cstm,19.20956,73.18549,CR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,590
+ABLE,Ambale,Pune,18.41389,74.18702,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,733
+ABX,Ambari,Nanded,19.68869,78.21613,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,336
+ABY,Ambivli,Cstm,19.26818,73.17196,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,592
+ABZ,Adgaon Buzurg,Akola,21.12775,76.94374,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,448
+ACG,Achegaon,Jalgaon,20.97306,75.93852,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,405
+ADH,Andheri,Sub Urban Mumbai,19.11791,72.84666,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,639
+AGN,Amagaon,Gondia,21.36136,80.37402,SECR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,126
+AHI,Ashti,Sol>Pur,17.84608,75.40351,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,817
+AIRL,Airoli,Cstm,19.15974,72.99941,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,635
+AJNI,Ajni,Nagpur,21.12694,79.08279,CR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,192
+AJU,Arjuni,Gondia,20.8187,80.02343,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,129
+AK,Akola,Bsl,20.72332,77.00525,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,420
+AKI,Adarki,S>T>Ra,17.92209,74.19276,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,832
+AKOT,Akot,Akola,21.09576,77.0466,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,449
+AKR,Akolner,Ahamadnagar,18.98384,74.66852,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,790
+ALN,Alandi,Pune,18.46284,74.06424,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,717
+AMAN,Aman Lodge,Raigad,19.00148,73.28152,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,586
+AMDI,Amdi P.H.,N>Gpur,21.35913,79.24623,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,186
+AMI,Amravati,Amravati,20.92878,77.75723,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,252
+AMW,Amanwadi,Washim,20.36645,77.07397,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,418
+ANG,Ahmed Nagar,Ahamadnagar,19.07422,74.72182,CR,NSG3,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,771
+ANK,Ankai,Nashik,20.15085,74.46949,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,515
+ANQ,Amnapur,Sangli,17.04638,74.46416,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,843
+APTA,Apta,Raigad,18.86383,73.15339,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,691
+ARAG,Arag,S>Ngli,16.82266,74.78814,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,859
+ARVI,Arvi,Wardha,20.99281,78.22326,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,245
+ASTG,Ashtegaon,Amar>Vati,21.29723,77.93471,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,237
+ATG,Atgaon,Thane,19.50399,73.3281,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,572
+AV,Asvali,Nashik,19.82278,73.71322,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,747
+AWB,Aurangabad,Aurangabad,19.8597,75.31066,SCR,NSG3,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,788
+AWH,Alewahi,Chandrapur,20.36445,79.70359,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,135
+BA,Bandra,Sub Urban Mumbai,19.05525,72.84055,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,637
+BANL,Bhatangali,L>T@R,18.44567,76.67717,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,369
+BAP,Belapur,Ahamadnagar,19.61997,74.65999,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,776
+BBV,Bahulgaon,Sol>Pur,17.76334,75.37556,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,821
+BCT,Mumbai Central,Mumbai City,18.97122,72.81893,WR,NSG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,669
+BD,Badnera,Amaravati,20.85777,77.73176,CR,NSG3,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,256
+BDGN,Bhandegaon,Yavatm>L,20.34165,77.69774,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,263
+BDI,Bhadli,Jalgaon,21.02316,75.6736,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,468
+BDU,Badnapur,Jalna,19.87464,75.72288,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,399
+BDWD,Bodwad,Jalgaon,20.90362,76.01748,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,406
+BDYX,Badnera Jn. Yard (Txr),Amar>Vati,20.85752,77.73169,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,256
+BEPR,Belapur,Thane,19.01879,73.03888,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,614
+BFJ,Bhoras Budurk,Bsl,20.52396,75.01319,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,501
+BGN,Borgaon,Akola,20.72883,77.1811,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,428
+BGVN,Bhigwan,Pune,18.31709,74.77474,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,809
+BHBK,Bodhadi Bujrug,Nanded,19.49571,78.19479,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,330
+BHLI,Bholi,Sol>Pur,17.58892,75.27424,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,818
+BHWD,Bhujvad,Amar>Vati,20.86003,77.35477,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,429
+BIRD,Bhivandi Road,Cstm,19.26955,73.04379,CR,NSG4,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,596
+BIS,Biswa Bridge,Buldhana,20.88548,76.33921,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,412
+BLC,Bolda,Hingoli,19.55167,77.2734,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,339
+BLSA,Bolsa,N>Nded,19.00173,77.70336,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,319
+BLWD,Bolwad,S>Ngli,16.81648,74.68524,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,854
+BMBE,Bimbari,Nanded,19.16419,77.63147,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,328
+BMDR,Bamandongri,Thane,18.97503,73.02412,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,678
+BMF,Basmath,Hingoli,19.33277,77.15121,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,359
+BMNI,Bamani,Sol>Pur,17.51075,75.23632,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,819
+BMP,Brahmapuri,Chandrapur,20.60367,79.8673,SECR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,131
+BND,Bhandup,Cstm,19.14124,72.93677,CR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,629
+BOK,Borkhedi,N>Gpur,20.8602,78.97469,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,288
+BOKR,Bhokar,Nanded,19.21391,77.66682,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,327
+BOR,Boisar,P>Lghar,19.7986,72.76177,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,663
+BOT,Boroti,Sol>Pur,17.39482,76.2551,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,15
+BPK,Bhugaon,Wardha,20.71394,78.62543,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,281
+BPQ,Balharshah,Chandrapur,19.84997,79.34747,CR,NSG3,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,107
+BRA,Birsola,Gondia,21.59915,80.2072,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,121
+BRB,Boribial,Pune,18.40774,74.64889,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,803
+BRD,Bhandara Road,Bhand>Ra,21.23856,79.64632,SECR,NSG4,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,163
+BRMT,Baramati,Pune,18.15363,74.57791,CR,NSG5,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,811
+BSBN,Bhusawal B Cabin,Jalgaon,21.05438,75.82841,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,463
+BSCN,Bhusawal C Cabin,Jalgaon,21.04414,75.82776,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,465
+BSL,Bhusaval Jn. Yard,Jalgaon,21.04773,75.79127,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,466
+BSLB,Bhusaval B Cabin,Jalgaon,21.05438,75.82841,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,463
+BSLC,Bhusaval C Cabin,Jalgaon,21.04414,75.82776,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,465
+BSLX,Bhusaval Jn. Yard (Txr),Jalgaon,21.04773,75.79127,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,466
+BSQ,Barsi Takli,Akola,20.57613,77.06097,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,424
+BSR,Vasai Road,P>Lghar,19.38408,72.83129,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,658
+BTBR,Buti Bori,N>Gpur,20.91854,79.01347,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,287
+BTW,Barsi Town,Sol>Pur,18.24093,75.71824,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,390
+BUD,Badlapur,Thane,19.16668,73.23865,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,589
+BUPH,Babupeth,Chandrapur,19.92092,79.3128,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,113
+BUX,Bhandak,Chandrapur,20.08474,79.11312,CR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,301
+BVI,Borivali,Sub Urban Mumbai,19.22905,72.85709,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,641
+BVNR,Bhawaninagar,Sangli,17.15691,74.31329,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,836
+BVQ,Bhilwadi,Sangli,17.00804,74.5155,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,844
+BVS,Bhivpuri Road,Raigad,18.97042,73.33143,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,701
+BWD,Belvandi,Ahamadnagar,18.71094,74.62283,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,794
+BWRA,Bharatwada,N>Gpur,21.23127,79.01684,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,202
+BWV,Bhiwapur,N>Gpur,20.76637,79.52288,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,148
+BY,Byculla,Cstm,18.97771,72.83278,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,673
+BYR,Bhayandar,Th>Ne,19.31032,72.85291,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,659
+CAF,Chanda Fort,Chandrapur,19.94028,79.31255,CR,NSG4,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,111
+CCG,Churchgate,Mumbai,18.93364,72.8276,WR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,667
+CD,Chandrapur,Chandrapur,19.96029,79.30018,CR,NSG4,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,110
+CHCR,Chacher,N>Gpur,21.24145,79.35436,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,151
+CHF,Chunabhatti,Mumbai,19.05242,72.86918,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,651
+CHG,Chinchpokli,Cstm,18.98553,72.83302,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,673
+CHNL,Chink Hill,Sol>Pur,18.09968,75.4579,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,815
+CIKA,Chikna (H),N>Nded,18.92914,77.75655,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,316
+CIT,Chitali,Ahamadnagar,19.69104,74.62375,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,779
+CKNI,Chikni Road,Chandrapur,20.32505,78.96009,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,294
+CKX,Chakur,L>T@R,18.48758,76.88434,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,367
+CLA,Kurla,Cstm,19.06592,72.8802,CR,SG1,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,645
+CMBR,Chembur,Mumbai,19.06261,72.90036,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,646
+CND,Chandur,Amar>Vati,20.80363,77.98292,CR,NSG4,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,250
+CNDB,Chandur Bazar,Amaravati,21.21949,77.74218,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,234
+CNHL,Chink Hill,Sol>Pur,18.09968,75.4579,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,815
+CPW,Choti Padoli,Chandrapur,20.00179,79.24974,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,108
+CRD,Curry Road,Cstm,18.99229,72.8329,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,674
+CRU,Chudawa,Parbhani,19.17962,77.11652,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,355
+CSN,Chalisgaon,Jalgaon,20.4634,74.99833,CR,NSG4,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,482
+CSTM,Chhatrapati Shivaji Maharaj Terminus,Cstm,18.94335,72.8351,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,671
+CTGN,Cotton Green,Mumbai,18.98722,72.84382,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,674
+CTH,Chikalthana,Aurangabad,19.85947,75.40241,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,789
+CWI,Chondi,Hingoli,19.43091,77.15592,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,361
+CYR,Charni Road,Mumbai City,18.95272,72.81718,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,669
+DAB,Dharmabad,N>Nded,18.8884,77.84918,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,313
+DAE,Dahegaon,Wardha,20.7296,78.46334,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,271
+DAV,Devalgaon Avchar,Parbhani,19.31982,76.61159,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,350
+DBKA,Dabka Halt,Amar>Vati,21.36113,76.7209,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,445
+DD,Daund,Pune,18.46364,74.58026,CR,NSG3,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,800
+DDAC,Daund A Cabin,Pune,18.46533,74.56249,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,725
+DDCC,Daund Chord Line,Pune,18.46725,74.55386,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,725
+DDR,Dadar,Mumbai City,19.01853,72.84275,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,655
+DDYX,Daund Jn. Yard (Txr),Pune,18.46364,74.58026,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,800
+DDZ,Dadgaon,W>Sh|M,20.45224,77.53218,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,265
+DEW,Dewalgaon,Gondia,20.91152,80.08756,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,128
+DGBZ,Dongri Buzurg,Bhand>Ra,21.54982,79.69417,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,181
+DGLN,Dhalgaon,S>Ngli,17.12254,74.99073,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,825
+DGPP,Dhengli Pimpalgaon,Parbhani,19.39351,76.49741,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,348
+DGT,Dhulghat,Amar>Vati,21.29582,76.75004,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,444
+DHI,Dhule,Dhule,20.88784,74.76802,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,505
+DHS,Dhavlas,Sol>Pur,18.12943,75.33422,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,813
+DI,Dombivili,Thane,19.21812,73.08614,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,601
+DIC,Dahisar,Sub Urban Mumbai,19.25066,72.85928,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,641
+DIP,Dipore,Amar>Vati,20.79304,78.04095,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,251
+DKRD,Dockyard Road,Mumbai,18.96729,72.84426,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,672
+DKS,Darekasa,Gondia,21.27088,80.58073,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,122
+DKU,Dumri Khurd P.H.,N>Gpur,21.31813,79.23292,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,187
+DKY,Dhoki,Usm>N>B>D,18.35339,76.10317,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,387
+DLB,Daulatabad,Aurangabad,19.91658,75.21012,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,787
+DLGN,Dhalgaon,S>Ngli,17.12254,74.99073,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,825
+DLV,Dolavali,Raigad,18.83356,73.32021,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,707
+DMN,Dhamangaon,Amar>Vati,20.7846,78.13847,CR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,246
+DNE,Dhamini,Hingoli,19.64901,77.1785,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,340
+DNJ,Daundaj,Pune,18.2297,74.17741,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,724
+DNZ,Dhanori,Wardha,20.87899,78.29127,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,241
+DPLI,Dapoli,Cstm,18.97625,73.07245,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,681
+DR,Dadar,Cstm,19.01943,72.84443,CR,NSG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,670
+DSK,Dushkheda,Jalgaon,21.07362,75.83948,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,464
+DTVL,Dativali Railway Station,Cstm,19.18689,73.05959,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,608
+DUD,Dudhani,Sol>Pur,17.36247,76.3802,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,14
+DW,Diva,Cstm,19.18953,73.04357,CR,SG1,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,604
+ELP,Achalpur,Amar>Vati,21.27753,77.51929,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,230
+EPR,Elphinston Road,Mumbai City,19.00734,72.8359,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,655
+FSG,Phursungi,Pune,18.45747,74.0023,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,716
+G,Gondia,Gondia,21.46158,80.19265,SECR,NSG3,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,168
+GAA,Galan,Jalgaon,20.60943,75.27687,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,478
+GANI,Gharni,L>T@R,18.47936,76.76386,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,368
+GAO,Gaigaon,Akola,20.72071,76.89024,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,435
+GBRI,Gobarwahi,Bhand>Ra,21.52416,79.7172,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,178
+GC,Ghatkopar,Cstm,19.08617,72.90954,CR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,647
+GDCR,Gadchandur,Chandrapur,19.73984,79.17549,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,307
+GDM,Godma,Gondia,21.41438,80.28881,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,125
+GGS,Ghugus,Chandrapur,19.94294,79.11428,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,305
+GJ,Gangajhari,Gondia,21.44277,80.05882,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,170
+GLV,Gulvanchi,S>Ngli,17.1729,75.05606,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,822
+GMG,Gumgaon,N>Gpur,20.9937,79.03027,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,194
+GMN,Goregaon,Sub Urban Mumbai,19.16466,72.84951,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,639
+GNH,Gangakher,Parbhani,18.97397,76.75574,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,376
+GNL,Gonglee,Gondia,21.22262,80.14806,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,166
+GNQ,Godhani,N>Gpur,21.20735,79.07102,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,198
+GNSL,Ghansoli,Cstm,19.11742,73.00657,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,616
+GO,Ghoti,N>Shik,19.72394,73.63648,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,744
+GPR,Ghorpuri,Pune,18.52781,73.89472,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,738
+GSX,Gandhi Smarak,Akola,20.87273,77.01789,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,431
+GTBN,Gurutejbahadur Nagar,Mumbai,19.03716,72.86342,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,650
+GTR,Grant Road,Mumbai City,18.96287,72.81589,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,669
+GTU,Ghat Nandur Railway Station,B|D,18.72339,76.56324,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,372
+GV,Govandi,Mumbai,19.05479,72.91562,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,648
+GVD,Gholvad,P>Lghar,20.08667,72.73802,WR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,569
+HDGR,Hadgaon Road,Nanded,19.33263,77.72345,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,326
+HDM,Hirdamali,Gondia,21.34297,80.19763,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,167
+HDP,Hadapsar,Pune,18.52699,73.92701,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,736
+HEM,Himayatnagar(Deccan),Nanded,19.41704,77.86906,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,334
+HER,Her,L>T@R,18.42682,76.97166,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,366
+HG,Hotgi,Sol>Pur,17.56546,75.98911,CR,NSG5,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,13
+HGT,Hinganghat,Wardha,20.58227,78.77225,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,284
+HKR,Hiwarkhed Halt,Akola,21.1866,76.87611,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,446
+HMRR,Hamrapur,Thane,18.78393,73.07922,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,694
+HNL,Hingoli,Hingoli,19.72654,77.14756,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,341
+HPR,Hirapur,Jalgaon,20.42443,74.93667,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,484
+HSL,Hisvahal,N>Shik,20.28132,74.56038,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,511
+HTK,Hatkanangale,Kolhapur,16.74766,74.42152,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,848
+IGP,Igatpuri,Nashik,19.69225,73.57927,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,577
+ITR,Itwari,N>Gpur,21.15765,79.12047,SECR,NSG4,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,197
+J,Jalna,Jalna,19.8317,75.8907,SCR,NSG4,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,400
+JASAI,Jasai,Raigad,18.93206,73.02664,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,679
+JBC,Jambrung,Raigad,18.853,73.35113,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,704
+JCNR,Juichandra,Cstm,19.36114,72.87114,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,656
+JITE,Jite,Raigad,18.81998,73.08692,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,692
+JJR,Jejuri,Pune,18.2872,74.17161,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,730
+JL,Jalgaon,Jalgaon,21.01837,75.56335,CR,NSG3,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,470
+JM,Jalamb,Buldhana,20.81294,76.57396,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,440
+JMD,Jamdha,Jalgaon,20.57347,74.98633,CR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,502
+JNJ,Jui Nagar,Cstm,19.0572,73.01824,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,619
+JNPT,Jawaharlal Nehru Port Trust,Raigad,18.939,72.9483,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,677
+JNTR,Jinti Road,Sol>Pur,18.32517,74.87757,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,799
+JOA,Janwal,Latur,18.55944,76.75553,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,374
+JOS,Jogeshwari,Sub Urban Mumbai,19.13543,72.84886,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,639
+JSP,Jaysingpur,Kolhapur,16.7912,74.55169,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,847
+JSV,Jarandeshwar,S>T>Ra,17.75044,74.07729,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,834
+JTRD,Jath Road,S>Ngli,17.21814,75.11149,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,823
+JTT,Jumapatti,Mumbai,19.00152,73.30237,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,583
+JUK,Jaulka,Washim,20.28484,77.07504,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,419
+KAD,Khandala Railway Station,Cstm,18.75541,73.38043,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,712
+KADI,Makudi,Chandrapur,19.53744,79.47855,SCR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,103
+KAJG,Karanjgaon,Aurangabad,19.94991,74.92472,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,784
+KAOT,Kaotha,Wardha,20.7371,78.37727,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,272
+KARD,Kaman Road,Cstm,19.33602,72.91979,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,594
+KARP,Kharkopar,Raigad,18.95968,73.01431,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,679
+KATL,Katol,N>Gpur,21.26322,78.5909,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,209
+KAV,Kalumna,N>Gpur,21.1683,79.14109,SECR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,190
+KBGN,Khubagaon,Wardha,20.96318,78.23913,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,244
+KCB,Kuslamb,Sol>Pur,18.27881,75.78175,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,388
+KDG,Kedgaon,Pune,18.48234,74.37607,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,727
+KE,Khardi,Thane,19.57994,73.39339,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,573
+KEK,Kerkheli,N>Nded,18.94399,77.73911,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,318
+KEZ,Kelzar,Chandrapur,19.98411,79.56636,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,117
+KHAG,Kharghar,Mumbai,19.02576,73.0584,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,612
+KHAR,Khar Road,Sub Urban Mumbai,19.06817,72.84023,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,638
+KHAT,Khat,N>Gpur,21.24249,79.55053,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,164
+KHBV,Kharbhav,Cstm,19.29875,72.98322,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,595
+KHNP,Khanapur,Sangli,17.94255,77.38413,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,22
+KHPI,Khopoli,Mumbai,18.78847,73.34608,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,708
+KILE,Kandivali,Sub Urban Mumbai,19.204,72.85202,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,640
+KJ,Kajgaon,Jalgaon,20.57389,75.14142,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,475
+KJL,Khumgaonburti,Buldhana,20.86982,76.39618,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,413
+KJMG,Kanjurmarg,Cstm,19.12951,72.92867,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,628
+KJT,Karjat,Raigad,18.90985,73.32097,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,699
+KKG,Kekatumar,Washim,20.02561,77.10349,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,416
+KLAT,Kolvihar,Amar>Vati,21.25538,77.83637,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,228
+KLBA,Kalambha,N>Gpur,21.34458,78.55903,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,208
+KLHD,Kolhadi,Bsl,20.90036,76.06569,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,407
+KLMC,Kalamboli,Cstm,19.03516,73.11454,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,609
+KLOD,Kelod,N>Gpur,21.46537,78.88673,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,206
+KLVA,Kalva,Thane,19.19509,72.99701,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,634
+KLY,Kelavli,Raigad,18.84468,73.31892,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,706
+KMKD,Khamkhed,Buldh>Na,20.90338,76.12037,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,408
+KMN,Khamgaon,Buldhana,20.70835,76.57084,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,437
+KMV,Karmad,Aurangabad,19.87274,75.53807,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,402
+KNDS,Khandeshwar,Raigad,19.00749,73.09592,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,611
+KNGN,Kanhegaon,Ahamadnagar,19.81722,74.57168,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,780
+KNHN,Kanhan Jn.,N>Gpur,21.22463,79.2365,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,188
+KNHW,Kanhe,Pune,18.76211,73.59437,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,714
+KNRG,Kanargaon Naka,Hingoli,19.94373,77.14686,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,337
+KNVT,Kinwat,Nanded,19.61881,78.20291,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,335
+KODI,Kodi,Jalna,19.7024,76.01552,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,395
+KOHL,Kohli,N>Gpur,21.20735,79.07102,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,198
+KOKA,Koka,Bhand>Ra,21.25924,79.71137,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,162
+KOP,Kolhapur,Kolhapur,16.70271,74.2377,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,851
+KOV,Kirloskarwadi,Sangli,17.08315,74.41721,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,841
+KP,Kamptee,N>Gpur,21.21104,79.19679,SECR,D,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,189
+KPG,Kopargaon,Ahamadnagar,19.90348,74.50367,CR,NSG3,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,766
+KPHN,Kopar Khairane,Cstm,19.1045,73.01098,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,616
+KPKD,Khaprikheda,N>Gpur,21.26869,79.11852,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,184
+KRD,Karad,S>T>Ra,17.30983,74.2169,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,840
+KRDH,Koradih P.H.,N>Gpur,21.25203,79.11163,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,185
+KRG,Koregaon,S>T>Ra,17.69185,74.14927,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,829
+KRI,Khapri,N>Gpur,21.0498,79.04879,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,193
+KSRA,Kasara,Thane,19.64719,73.47262,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,576
+KSTH,Kasthi,Ahamadnagar,18.52459,74.5987,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,796
+KSWD,Kasarwadi,Pune,18.60816,73.82082,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,741
+KSWR,Kalmeshwar,N>Gpur,21.22889,78.91701,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,203
+KTP,Katepurna,Akola,20.72454,77.26001,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,427
+KUHI,Kuhi,N>Gpur,21.0069,79.35038,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,150
+KUM,Kurum,Bsl,20.8097,77.59029,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,261
+KVK,Kawathe Mahankal,S>Ngli,16.99349,74.93625,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,826
+KW,Kherwadi,N>Shik,20.04671,73.97382,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,544
+KWN,Kachewani,Gondia,21.42974,79.98143,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,171
+KWV,Kurduwadi,Sol>Pur,18.09209,75.41728,CR,NSG4,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,814
+KXX,Kata Road,Washim,20.18577,77.11237,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,414
+KYR,Kayar,Yavatm>L,19.90677,78.90752,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,309
+LAUL,Laul,Sol>Pur,18.03355,75.39538,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,812
+LBG,Limbagoan,Nanded,19.17582,77.20588,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,364
+LDD,Ladkhed,Yavatm>L,20.34119,77.91851,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,267
+LHD,Lohagad,Akola,20.46792,77.07885,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,417
+LING,Ling,Yavatm>L,20.36192,77.9615,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,266
+LNL,Lonavla,Cstm,18.75086,73.40577,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,713
+LNN,Lonand,S>T>Ra,18.04052,74.19032,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,720
+LNT,Lingti,Yavatm>L,19.79643,78.7522,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,310
+LS,Lasalgaon,Nashik,20.15494,74.22579,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,528
+LSN,Lasina,Yavatm>L,20.39822,78.04377,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,269
+LSR,Lasur,Aurangabad,19.92624,75.01234,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,785
+LT,Lahavit,Nashik,19.82269,73.78494,CR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,762
+LTRR,Latur Road,L>T@R,18.50624,76.84505,SCR,,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,375
+LUR,Latur,L>T@R,18.4297,76.55577,CR,NSG4,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,370
+LV,Lahavit,N>Shik,19.82269,73.78494,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,762
+LWJ,Lowjee,Thane,18.80917,73.33534,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,703
+MAE,Matheran,Mumbai,18.99012,73.27089,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,587
+MAGH,Manikgarh,Chandrapur,19.7879,79.39873,SCR,NSG6,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,114
+MANA,Mana,Akola,20.76144,77.46903,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,258
+MANR,Mansarovar,Raigad,19.01623,73.08153,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,610
+MBQ,Mumbra,Thane,19.19024,73.02296,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,633
+MCW,Mcw,Chandrapur,19.74797,79.22301,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,306
+MDD,Malad,Sub Urban Mumbai,19.18683,72.84902,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,640
+MDVR,Madhvnagar,Sangli,16.8865,74.57551,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,857
+MEL,Marine Lines,Mumbai City,18.94557,72.82388,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,668
+MER,Metpanjra,N>Gpur,21.273,78.67557,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,210
+MGC,Mugat,Nanded,19.17499,77.42706,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,324
+MGO,Mahisgaon,Sol>Pur,18.10941,75.49549,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,392
+MHLC,Monkey Hill,Pune,18.78321,73.36615,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,709
+MIB,Motibagh,N>Gpur,21.16345,79.09202,SECR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,195
+MIRA,Mira Road,Th>Ne,19.28012,72.85624,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,642
+MJKN,Majri Khadan,Chandrapur,20.11876,79.02707,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,300
+MJRI,Majri,Chandrapur,20.13923,79.04312,CR,NSG6,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,302
+MKU,Malkapur,Buldhana,20.89203,76.20483,CR,NSG4,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,409
+MLB,Modlimb,Sol>Pur,17.91678,75.40547,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,816
+MLM,Malthan,Pune,18.36901,74.72414,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,806
+MLND,Mulund,Thane,19.17221,72.95625,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,631
+MLR,Malkhed,Amar>Vati,20.82231,77.86496,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,249
+MLSU,Malsailu,Hingoli,19.86767,77.12306,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,343
+MM,Mahim,Mumbai City,19.04062,72.84679,WR,SG1,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,653
+MME,Mul Marora,Chandrapur,20.05401,79.65871,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,142
+MMR,Manmad Jn.,Nashik,20.25041,74.43948,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,506
+MMRX,Manmad Jn. Yard (Txr),N>Shik,20.25041,74.43948,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,506
+MNDA,Mandura,Bsl,20.78062,77.52467,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,260
+MNU,Mondikota,Gondia,21.3729,79.83532,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,172
+MORS,Moorsa,Chandrapur,19.98296,79.14244,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,304
+MQL,Mirkhel,Parbhani,19.2036,76.91564,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,358
+MRDA,Maroda P.H.,Chandrapur,20.09273,79.66105,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,141
+MRDK,Makardhokda,N>Gpur,20.88402,79.2041,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,289
+MRJ,Miraj,Sangli,16.81935,74.63948,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,855
+MRSH,Morshi,Amar>Vati,21.32664,77.99599,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,239
+MRU,Matunga Road,Mumbai City,19.02926,72.84737,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,670
+MRV,Marsul,Parbhani,19.23427,77.09922,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,356
+MRXQ,Murud,L>T@R,18.38022,76.25114,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,383
+MSD,Masjid,Cstm,18.95176,72.83826,CR,,C CLASS,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,671
+MSR,Masur,S>T>Ra,17.40605,74.14449,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,839
+MTDI,Maltkedi,Nanded,19.16831,77.33529,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,362
+MTN,Matunga,Cstm,19.02867,72.8511,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,670
+MTWN,Mitewani P.H.,Bhand>Ra,21.42201,79.71397,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,161
+MUE,Mudkhed Jn,Nanded,19.1481,77.50987,SCR,NSG5,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,322
+MUKUT,Mukutban,Yavatm>L,19.80692,78.85843,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,308
+MUN,Manaa,Bsl,20.7626,77.47406,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,259
+MVO,Manwath Road,Parbhani,19.35862,76.53476,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,349
+MWD,Mhasavad,Jalgaon,20.87066,75.45882,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,473
+MWG,Mindala P.H.,Chandrapur,20.53571,79.71513,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,132
+MWK,Mordad Tanda,Bsl,20.68495,74.90974,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,503
+MX,Mahalaxmi,Mumbai City,18.98259,72.82438,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,673
+MYJ,Maheji,Jalgaon,20.76902,75.42463,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,474
+MZR,Murtizapur,Bsl,20.73769,77.36019,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,425
+NAB,Nagbhir,Chandrapur,20.57993,79.69997,SECR,NSG6,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,144
+NAMI,New Amravati,Amaravati,20.89501,77.7326,CR,A,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,253
+NAVI,New Amravati,Amar>Vati,20.89501,77.7326,CR,A,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,253
+NB,Nimbhora,Jalgaon,21.16052,75.97479,CR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,458
+NDE,Nandre,Sangli,16.96349,74.55854,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,845
+NDPR,Nandapur,Hingoli,19.59415,77.23731,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,338
+NED,Huzur Saheb Nanded,Nanded,19.16027,77.3094,SCR,NSG2,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,363
+NEI,Neoli,L>T@R,18.38733,76.31083,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,382
+NEU,Nerul,Cstm,19.03486,73.01824,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,622
+NEW-PRPI,New-Pandar Pawani,Chandrapur,19.75991,79.30199,SCR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,106
+NGD,Nagardevla,Jalgaon,20.60192,75.19586,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,477
+NGI,Nagri,Chandrapur,20.40708,78.89001,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,293
+NGN,Nandgaon,Nashik,20.3084,74.65937,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,494
+NGNT,New Guntur,Guntur,16.30998,80.457,SCR,NSG-5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,72
+NGNX,Nandgaon Yard (Txr),N>Shik,20.30964,74.66063,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,494
+NGP,Nagpur,Nagpur,21.15219,79.08839,CR,NSG2,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,196
+NGTN,Nagothane,Cstm,18.54029,73.14086,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,696
+NGZ,Shri Kshetra Nagzhari,Buldhana,20.7621,76.75397,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,434
+NHU,Nahur,Thane,19.15448,72.94659,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,630
+NI,Naydongri,Nashik,20.34909,74.83755,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,487
+NIDI,Nidi,Raigad,18.47407,73.10741,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,666
+NIG,Naigaon,P>Lghar,19.35095,72.84654,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,659
+NILJ,Nilaje,Cstm,19.15547,73.08015,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,607
+NIRA,Nira,Pune,18.1048,74.20826,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,722
+NK,Nasik Road,N>Shik,19.9483,73.84228,CR,NSG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,752
+NKPL,Narketpalle,Gnt,17.20005,79.17922,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,39
+NKRD,Nasik Road,Nashik,19.9483,73.84228,CR,NSG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,752
+NMGT,Nimshirgaon,Kolhapur,16.76301,74.47184,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,846
+NN,Nandura,Buldhana,20.83879,76.46037,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,439
+NNB,Nimblak,Ahamadnagar,19.1189,74.6889,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,770
+NPW,Nipani Vadgaon,Ahmednagar,19.58788,74.70415,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,778
+NR,Niphad,N>Shik,20.09697,74.08017,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,534
+NRKR,Narkher,N>Gpur,21.46968,78.52556,CR,NSG5,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,212
+NRL,Neral,Raigad,19.02697,73.31836,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,582
+NRNDH,Narayandoho,Ahamadnagar,19.02131,74.80099,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,772
+NSL,Nagarsol,Nashik,20.1013,74.54279,SCR,NSG3,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,518
+NSP,Nalla Sopara,P>Lghar,19.41944,72.81849,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,660
+NVLN,Navalgoan,Hingoli,19.79836,77.12321,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,342
+OD,Odha,Nashik,20.01761,73.91315,CR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,547
+ODHA,Odha,N>Shik,20.01761,73.91315,CR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,547
+OMB,Oombermali,Thane,19.62806,73.4227,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,575
+OSA,Ausa Road,L>T@R,18.37857,76.40754,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,381
+PAA,Patas,Pune,18.47394,74.46823,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,726
+PALA,Pala,Amar>Vati,21.37594,78.01845,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,238
+PAU,Purna,Parbhani,19.18041,77.0252,SCR,NSG4,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,353
+PB,Puntamba,Ahamadnagar,19.76292,74.6215,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,781
+PBN,Parbhani,Parbhani,19.25745,76.77342,SCR,NSG3,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,345
+PC,Pachora,Jalgaon,20.66998,75.35013,CR,NSG5,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,480
+PCGN,Pachegaon,Wardha,20.93781,78.25428,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,243
+PCP,Palsap,Usm>N>B>D,18.35827,76.19329,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,385
+PDGN,Padhegaon,Ahamadnagar,19.53707,74.69245,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,777
+PDI,Palasdari,Raigad,18.88433,73.3208,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,698
+PEN,Pen,Cstm,18.73532,73.08664,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,695
+PG,Pergaon,Parbhani,19.29898,76.66458,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,346
+PGG,Penganga,Washim,19.9671,77.11953,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,344
+PHQ,Pardhade,Jalgaon,20.72983,75.37731,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,479
+PIZ,Pingli,Parbhani,19.21807,76.8581,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,352
+PJN,Panjhan,N>Shik,20.27521,74.61114,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,492
+PJR,Pangri,Sol>Pur,18.28381,75.86719,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,389
+PKE,Pimparkhed,Nashik,20.30578,74.75187,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,500
+PKNS,Pokharni Narsimha,Parbhani,19.11901,76.73234,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,351
+PL,Lower Parel,Mumbai City,18.99565,72.83033,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,674
+PLD,Paldhi,Jalgaon,21.02267,75.46054,WR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,472
+PLG,Palghar,P>Lghar,19.69792,72.77216,WR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,662
+PLO,Pulgaon,Wardha,20.72596,78.31766,CR,NSG5,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,273
+PLV,Palsi,S>T>Ra,17.81193,74.11157,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,830
+PMKT,Pimpalkhutti,Yavatm>L,19.8302,78.58065,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,311
+PNF,Pangaon Railway Station,L>T@R,18.63486,76.63554,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,373
+PNV,Panevadi,Nashik,20.26272,74.48339,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,509
+PNVL,Panvel,Cstm,18.99098,73.12121,CR,NSG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,682
+POZ,Potul,Aurangabad,19.91788,75.12233,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,786
+PQA,Pipla P.H.,N>Gpur,21.31288,79.06748,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,183
+PRGT,Pargothan,Wardha,20.90414,78.28762,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,242
+PRLI,Parli Vaijnath Railway Station,B|D,18.85322,76.52527,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,379
+PRWD,Parewadi,Sol>Pur,18.29009,74.95272,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,798
+PS,Paras,Akola,20.72498,76.81642,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,436
+PSD,Parsoda,Aurangabad,19.95391,74.87524,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,783
+PSX,Patansaongi Town P.H.,N>Gpur,21.33721,79.02447,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,182
+PTS,Patansaongi,N>Gpur,21.34541,79.00996,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,204
+PTU,Partur,Jalna,19.57642,76.21275,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,397
+PTZ,Patsul,Akola,21.00366,77.03847,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,430
+PUNE,Pune,Pune,18.52911,73.87359,CR,NSG1,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,740
+PUSA,Pusla,Amar>Vati,21.49257,78.35448,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,213
+PVR,Pandharpur,Sol>Pur,17.66902,75.31947,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,820
+RAJR,Rajur,Yavatm>L,20.1062,78.91002,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,296
+RGO,Rotegoan,Aurangabad,19.9557,74.75843,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,782
+RHNE,Rohini,Jalgaon,20.37179,74.87523,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,485
+RHO,Rohna,Wardha,20.84872,78.32942,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,276
+RHOT,Rohna Town,Wardha,20.85378,78.32435,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,276
+RJUA,Rajura,Chandrapur,19.77097,79.36958,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,116
+RJW,Rajewadi,Pune,18.3843,74.1555,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,732
+RKD,Rukdi,Kolhapur,16.72543,74.35859,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,849
+RMAR,Ram Mandir,Sub Urban Mumbai,19.15114,72.85033,WR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,639
+RMP,Rahimatpur,S>T>Ra,17.61242,74.17244,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,827
+RNE,Ranjani,Jalna,19.64853,76.10441,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,396
+RNJD,Ranjangaon Road,Ahamadnagar,18.87821,74.60701,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,792
+ROHA,Roha,Cstm,18.44657,73.12458,CR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,664
+ROL,Rajoli,Chandrapur,20.18902,79.68866,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,138
+RRD,Reay Road,Mumbai,18.97764,72.84404,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,673
+RRI,Rahuri,Ahamadnagar,19.41361,74.67753,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,773
+RRL,Rewral,N>Gpur,21.26068,79.46795,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,160
+RSYI,Rasayani Railway Station,Cstm,18.89204,73.15186,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,689
+RTK,Ramtek,N>Gpur,21.39334,79.29924,SECR,B,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,154
+RV,Raver,Jalgaon,21.22265,76.04504,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,459
+SAL,Salwa,N>Gpur,21.23608,79.2928,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,152
+SAV,Savda,Jalgaon,21.11064,75.91026,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,461
+SCO,Satuna,Jalna,19.49088,76.35629,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,394
+SEG,Shegaon,Buldhana,20.80118,76.69072,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,433
+SEGM,Sewagram,Wardha,20.73878,78.61842,CR,NSG4,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,282
+SEI,Shendri,Sol>Pur,18.14929,75.59033,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,393
+SELU,Selu,Parbhani,19.44828,76.43353,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,347
+SGLA,Sangola,Sol>Pur,17.43712,75.18842,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,824
+SGND,Shrigonda Road,Ahamadnagar,18.59862,74.64198,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,795
+SGRE,Sulgare,S>Ngli,16.89296,74.90368,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,861
+SHD,Shahad,Cstm,19.24414,73.15815,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,597
+SHF,Shirud,Dhule,20.73397,74.87789,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,504
+SHIV,Shindawane,Pune,18.42579,74.11822,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,731
+SHLU,Shelu,Raigad,19.06352,73.31793,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,580
+SHSK,Sahasrakund,Nanded,19.40321,78.00855,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,333
+SIF,Sirli,Hingoli,19.50894,77.21225,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,360
+SIN,Sion,Cstm,19.04854,72.86485,CR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,651
+SIRL,Shirala,Amar>Vati,21.12591,77.72474,CR,A,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,233
+SIW,Shirawade,S>T>Ra,17.36075,74.15786,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,838
+SKS,Salekasa,Gondia,21.30126,80.49345,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,123
+SLGH,Shelgaon (H),N>Nded,19.08041,77.58891,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,320
+SLI,Sangli,Sangli,16.85849,74.58806,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,858
+SLOR,Seloo Road,Wardha,20.7767,78.71513,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,277
+SLP,Salpa,S>T>Ra,17.96298,74.17155,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,831
+SLRW,Shelarwadi,Pune,18.70115,73.70636,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,742
+SMNE,Somtane,Raigad,18.95062,73.14549,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,686
+SNCR,Sanpada,Mumbai,19.05763,73.00982,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,618
+SNE,Shenoli,Satara,17.20109,74.25201,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,837
+SNI,Sindi,Wardha,20.81491,78.8786,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,286
+SNKB,Sonkhamb,N>Gpur,21.27639,78.73626,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,211
+SNN,Sonegaon,Wardha,20.67376,78.66993,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,279
+SNRD,Sandhurst Road,Cstm,18.96373,72.83878,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,672
+SNSI,Sainagar Shirdi,Ahamadnagar,19.7808,74.48019,CR,NSG3,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,767
+SNV,Sondad,Gondia,21.08619,80.09604,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,165
+SONR,Saoner,N>Gpur,21.38769,78.92646,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,205
+SQE,Samrala (H),N>Nded,18.91887,77.79688,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,317
+SRL,Sarola,Ahamadnagar,18.93905,74.64803,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,791
+SRLA,Shirala,Bsl,21.13015,77.72303,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,233
+SRTA,Sorta,Wardha,20.76913,78.33856,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,274
+SS,Shirsholi,Jalgaon,20.93792,75.50937,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,403
+SSF,Shirsuphal,Pune,18.30697,74.5737,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,805
+SSV,Saswad,Pune,18.48117,73.94299,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,715
+STC,Santacruz,Sub Urban Mumbai,19.08133,72.84164,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,638
+STR,Satara,S>T>Ra,17.68855,74.06345,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,835
+SUM,Summit,Nashik,20.21166,74.34388,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,523
+SUR,Solapur,Sol>Pur,17.66417,75.89306,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,12
+SVD,Sarwadi,Jalna,19.76184,75.94334,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,401
+SVE,Sewri,Mumbai,18.99791,72.85422,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,655
+SVN,Sivangoan,N>Nded,19.10845,77.54459,SCR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,321
+SVW,Sivnisivpur,Akola,20.67598,77.0482,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,422
+SWDV,Seawood Darave,Mumbai,19.02192,73.01892,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,623
+SYE,Sindewahi,Chandrapur,20.29736,79.67,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,137
+TAE,Tadali,Chandrapur,20.03476,79.18793,CR,NSG6,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,303
+TAPG,Turbhe Apm Complex,Thane,19.07611,73.01743,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,621
+TAR,Tharsa,N>Gpur,21.25651,79.41466,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,156
+TAZ,Targaon,S>T>Ra,17.51419,74.15638,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,828
+TBU,Therban,Nanded,19.27422,77.69124,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,325
+TER,Thair,Usm>N>B>D,18.35282,76.14996,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,386
+TGLN,Taradgaon,Pune,18.03644,74.25398,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,721
+TGP,Tuljapur,Wardha,20.80189,78.81448,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,285
+THK,Thakurli,Cstm,19.23506,73.13078,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,598
+THS,Thansit,Thane,19.55056,73.35213,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,574
+TKI,Takli,Amaravati,20.83267,77.65685,CR,A,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,257
+TKMY,Taklimiya,Ahmednagar,19.45777,74.6791,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,775
+TKNG,Tilaknagar,Mumbai,19.06644,72.88836,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,644
+TKR,Takari,Sangli,17.13276,74.35865,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,842
+TKW,Thakurwadi,Mumbai,18.83341,73.36414,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,702
+TKWD,Tikekarwadi,Sol>Pur,17.6153,75.93359,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,12
+TLA,Titwala,Cstm,19.2963,73.20312,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,593
+TLN,Talni,Amar>Vati,20.75424,78.23017,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,247
+TMR,Tumsar Road,Bhand>Ra,21.342,79.75124,SECR,NSG5,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,174
+TMT,Timtala,Amar>Vati,20.81227,77.7954,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,255
+TNA,Thane,Cstm,19.18682,72.97857,CR,NSG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,632
+TPN,Tapona,Yavatm>L,20.34192,77.86451,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,268
+TPND,Taloje Panchanand,Cstm,19.07921,73.08807,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,615
+TR,Tarur,Nashik,20.02452,74.64741,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,490
+TRGR,Targhar,Thane,18.99009,73.03464,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,624
+TRO,Tirora,Gondia,21.414,79.91725,SECR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,173
+TRW,Tarsod,Jalgaon,21.0217,75.58389,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,469
+TUD,Talodih Road,Chandrapur,20.45255,79.73643,SECR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,134
+TWI,Tolewahi P.H.,Chandrapur,20.01722,79.60545,SECR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,143
+UDGR,Udgir,Latur,18.39088,77.10986,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,365
+UGN,Ugaon,N>Shik,20.12329,74.13969,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,529
+UGWE,Ugwe,Akola,20.8057,77.00911,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,432
+ULNR,Ulhasnagar,Thane,19.218,73.16325,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,591
+UMD,Osmanabad,Usm>N>B>D,18.24798,76.02275,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,384
+UMRI,Umri,N>Nded,19.04207,77.64319,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,329
+UNCT,Uran,Raigad,18.87838,72.95263,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,676
+UPI,Uplai,Sol>Pur,18.17942,75.63504,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,391
+UPR,Usmanpur,Jalna,19.5281,76.28112,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,398
+URI,Uruli,Pune,18.49401,74.1363,CR,NSG5,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,735
+URR,Umrer,N>Gpur,20.87497,79.28561,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,149
+VADR,Warud Railway Station,Wardha,20.74685,78.65121,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,280
+VBR,Vambori,Ahamadnagar,19.29835,74.68515,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,774
+VDLR,Vadala Road,Mumbai,19.01681,72.85919,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,654
+VGI,Vangani,Thane,19.09492,73.30001,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,588
+VGL,Vaghli,Jalgaon,20.51803,75.06826,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,476
+VHGN,Wihirgaon,Chandrapur,19.72524,79.44123,SCR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,105
+VJR,Vijaynagar,S>Ngli,16.778,74.69672,SWR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,860
+VK,Vikhroli,Cstm,19.1133,72.9284,CR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,627
+VL,Vilad,Ahamadnagar,19.19852,74.67476,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,769
+VLDI,Vithalwadi,Thane,19.22914,73.14778,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,600
+VLN,Vilegaon,W>Sh|M,20.59201,77.43618,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,262
+VLP,Vile Parle,Sub Urban Mumbai,19.09923,72.8439,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,638
+VNA,Varangaon,Jalgaon,21.01341,75.89471,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,462
+VPR,Visapur,Ahamadnagar,18.82459,74.59958,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,793
+VR,Virar,P>Lghar,19.45545,72.81188,WR,SG1,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,661
+VRB,Vishrambag,Sangli,16.85102,74.60279,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,856
+VSH,Vashi,Cstm,19.06339,73.0002,CR,SG2,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,618
+VUL,Virul,Wardha,20.80377,78.33857,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,275
+VV,Valivade,Kolhapur,16.70425,74.29968,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,850
+VVH,Vidyavihar,Mumbai,19.0735,72.89189,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,644
+VVKN,Vivekanand Nagar,Chandrapur,19.98245,79.2793,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,109
+WADO,Wadoda,Buldh>Na,20.88815,76.28178,CR,F,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,410
+WANI,Wani,Yavatm>L,20.06675,78.96061,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,299
+WDD,Wadoda,Bsl,20.88784,76.28695,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,411
+WDG,Wadegaon,Gondia,20.76415,79.98178,SECR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,130
+WDN,Vadgaon Nila,Parbhani,18.92963,76.64071,SCR,NSG6,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,377
+WDO,Wadoda,Buldh>Na,20.88815,76.28178,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,410
+WG,Wagholi,Wardha,20.62898,78.7095,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,278
+WGA,Waghoda,Jalgaon,21.27952,76.12041,CR,E,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,460
+WHM,Washim,Washim,20.10341,77.14831,SCR,NSG5,CROSSING STATION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,415
+WIRR,Wirur,Chandrapur,19.64194,79.43122,SCR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,104
+WLGL,Walgaon,Amar>Vati,21.02021,77.711,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,232
+WLGN,Walgaon,Amaravati,21.02021,77.711,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,232
+WLH,Valha,Pune,18.18327,74.16021,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,723
+WLN,Walgaon,W>Sh|M,20.59186,77.43633,CR,NSG6,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,262
+WND,Wan Road,Amar>Vati,21.21511,76.82147,SCR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,447
+WOC,Warud,Amar>Vati,21.45843,78.27582,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,240
+WR,Wardha,Wardha,20.73269,78.59476,CR,NSG3,JUNCTION,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,283
+WRR,Warora,Chandrapur,20.24522,79.0104,CR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,295
+WSA,Wadsa,Gadchiroli,20.62391,79.96326,SECR,NSG5,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,133
+WSB,Washimbe,Sol>Pur,18.28029,75.01617,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,797
+WTP,Water Pipe,Raigad,19.0089,73.28975,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,584
+WTR,Wathar,S>T>Ra,17.89138,74.13677,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,833
+YAD,Yavalkhed,Akola,20.72486,77.07523,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,423
+YL,Yeola,N>Shik,20.02266,74.49642,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,519
+YNA,Yenor,Wardha,20.4941,78.84097,CR,,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,292
+YT,Yevat,Pune,18.48929,74.25629,CR,NSG6,CROSSING STN,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,728
+YTL,Yavatmal,Yavatm>L,20.38733,78.1198,CR,A,,BharAtlas (CRIS/GatiShakti/Wikidata),Sourced,270
+RN,Ratnagiri,Ratnagiri,17.00333,73.35806,KR,,JUNCTION,Wikipedia (KR corridor),Sourced,898

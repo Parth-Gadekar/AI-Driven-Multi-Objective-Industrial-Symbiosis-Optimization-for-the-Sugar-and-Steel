@@ -5,8 +5,12 @@ ISMA "regions" (e.g. "North Bihar", "Madhya Pradesh & Chhattisgarh"); each regio
 to ONE hub node (REGION_TO_NODE below). Steel-slag states with no hub are folded into the
 nearest hub (STEEL_STATE_TO_NODE). These mappings are modelling choices, not source facts.
 
-Everything is state-level and distances are hub-to-hub road estimates, so every result
-is a pipeline test until plant coordinates and real prices replace them.
+In V6, parameters and national totals follow the Dataset Sourcing Audit (Dec 2026):
+- Every parameter carries a provenance tier: Sourced, Estimated, or Assumed.
+- National steel slag supply defaults to the FY2025-26 PIB benchmark (~30 Mt/yr on
+  170.15 Mt crude steel), with state shares estimated from the 2020-21 JPC distribution.
+- Plant-level trackers (GEM GCCT/GIST, full DFPD distillery PDF) are not yet ingested,
+  so network arcs remain state-level hub estimates.
 """
 from __future__ import annotations
 from dataclasses import dataclass
@@ -30,10 +34,21 @@ STEEL_STATE_TO_NODE = {
     "Delhi": "Haryana", "Tripura": "Assam", "Arunachal Pradesh": "Assam",
     "Puducherry": "Tamil Nadu", "Jammu and Kashmir": "Jammu & Kashmir",
 }
-INTRASTATE_KM = 50.0  # haul distance when source and receiver are in the same state (assumption)
+INTRASTATE_KM = 50.0  # haul distance when source and receiver are in the same state (Assumed)
 
 SEASONS = ["2023-24", "2024-25", "2025-26"]
 CASES = ["low", "base", "high"]
+STEEL_YEARS = ["2020-21", "2024-25", "2025-26"]
+DEFAULT_STEEL_YEAR = "2025-26"
+
+_DEFAULT_TIER = {
+    "PLACEHOLDER": "Assumed",
+    "assumption": "Assumed",
+    "analyst_choice": "Assumed",
+    "option": "Assumed",
+    "derived_estimate": "Estimated",
+    "derived_from_source": "Estimated",
+}
 
 
 @dataclass
@@ -50,6 +65,20 @@ class Params:
 
     def status(self, name: str) -> str:
         return str(self.table.loc[name, "status"])
+
+    def tier(self, name: str) -> str:
+        if "tier" in self.table.columns:
+            return str(self.table.loc[name, "tier"])
+        return _DEFAULT_TIER.get(self.status(name), "Sourced")
+
+    def source_date(self, name: str) -> str:
+        if "source_date" in self.table.columns:
+            v = self.table.loc[name, "source_date"]
+            return "" if pd.isna(v) else str(v)
+        return ""
+
+    def basis(self, name: str) -> str:
+        return str(self.table.loc[name, "basis"])
 
 
 def load_nodes() -> pd.DataFrame:
@@ -98,6 +127,22 @@ def steel_scale_2024_25() -> float:
     """Uniform scale: national crude steel 2024-25 (152.18 Mt, Ministry of Steel) over the 2020-21 state sum."""
     df = pd.read_csv(DATA / "steel_slag_estimate_by_state_2020_21.csv")
     return 152.18e3 / float(df.crude_steel_kt_2020_21.sum())
+
+
+def steel_scale_2025_26() -> float:
+    """Uniform scale: PIB 2025-26 national steel slag (~30 Mt/yr on 170.15 Mt crude steel) over 2020-21 mid sum."""
+    df = pd.read_csv(DATA / "steel_slag_estimate_by_state_2020_21.csv")
+    return 30.0e6 / float(df.steelmaking_slag_t_mid.sum())
+
+
+def steel_scale_for(steel_year: str) -> float:
+    if steel_year == "2025-26":
+        return steel_scale_2025_26()
+    if steel_year == "2024-25":
+        return steel_scale_2024_25()
+    if steel_year == "2020-21":
+        return 1.0
+    raise ValueError(f"unknown steel_year '{steel_year}'")
 
 
 def cement_capacity_by_node(nodes: list[str]) -> np.ndarray:

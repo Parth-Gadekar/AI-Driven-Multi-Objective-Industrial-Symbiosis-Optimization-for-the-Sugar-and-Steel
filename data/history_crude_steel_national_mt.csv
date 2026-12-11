@@ -1,2 +1,13 @@
-year,value,note
-2024,152.18,Ministry of Steel Lok Sabha Q.1441 (29.07.2025)
+year,value,status,note
+2014,88.98,Sourced,"FY2014-15 crude steel production (JPC/MoS via Sansad/NIIR audit; citation digit stripped)"
+2015,,Missing,"FY2015-16 absent in retrieved audit excerpt (left blank, not interpolated)"
+2016,97.94,Sourced,"FY2016-17 crude steel production (PIB PRID 1776166; citation digit stripped)"
+2017,103.13,Sourced,"FY2017-18 crude steel production (PIB PRID 1776166; citation digit stripped)"
+2018,110.92,Sourced,"FY2018-19 crude steel production (PIB PRID 1776166; citation digit stripped)"
+2019,109.14,Sourced,"FY2019-20 crude steel production (PIB PRID 1776166; citation digit stripped)"
+2020,103.55,Sourced,"FY2020-21 crude steel production (Lok Sabha / Sansad report; 103.545 Mt)"
+2021,120.29,Sourced,"FY2021-22 crude steel production (NIIR/JPC; citation digit stripped)"
+2022,127.20,Sourced,"FY2022-23 crude steel production (NIIR/JPC; citation digit stripped)"
+2023,144.30,Sourced,"FY2023-24 crude steel production (Ministry of Steel / Sansad)"
+2024,152.18,Sourced,"FY2024-25 crude steel production (Ministry of Steel Lok Sabha Q.1441, 29.07.2025)"
+2025,170.15,Sourced,"FY2025-26 crude steel production (Revised JPC figure cited in Aug 2026 Rajya Sabha reply)"

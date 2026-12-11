@@ -1,0 +1,540 @@
+{
+  "steel_year": "2025-26",
+  "benchmarks": [
+    {
+      "scenario": {
+        "season": "2024-25",
+        "case": "base",
+        "cost_case": "base",
+        "steel_year": "2025-26"
+      },
+      "pop": 180,
+      "gens": 300,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lp_reference": {
+        "front_size": 46,
+        "hypervolume": 0.843352,
+        "compromise_dist_ideal": 0.497465,
+        "compromise_summary": {
+          "net_benefit_inr": -422699668.28490794,
+          "utilised_t": 18625421.875863194,
+          "utilised_pct_of_supply": 41.879826249016155,
+          "transport_work_tkm": 1065061682.1881677,
+          "mean_haul_km": 57.18322458877498,
+          "net_co2_t": 6500977.085114375,
+          "by_lane": {
+            "STEEL_RAW": {
+              "material": "Steelmaking slag (LD/EAF)",
+              "supply_t": 29999999.999999996,
+              "cap_t": 21228550.0,
+              "moved_t": 12530922.725293862,
+              "utilisation_pct": 41.76974241764621,
+              "net_benefit_inr": 714859896.905616,
+              "net_co2_t": 5023882.24950579
+            },
+            "ASH_POZ": {
+              "material": "Bagasse fly ash",
+              "supply_t": 2247122.67,
+              "cap_t": 21228550.0,
+              "moved_t": 2247122.67,
+              "utilisation_pct": 100.0,
+              "net_benefit_inr": -525826704.78,
+              "net_co2_t": 1500179.0944919998
+            },
+            "MOL_DIST": {
+              "material": "Molasses",
+              "supply_t": 12226371.0,
+              "cap_t": 3851306.8649999998,
+              "moved_t": 3847376.4805693324,
+              "utilisation_pct": 31.46785322128154,
+              "net_benefit_inr": -611732860.4105238,
+              "net_co2_t": -23084.25888341599
+            }
+          }
+        }
+      },
+      "nsga2_summary": {
+        "hv_ratio_mean": 1.038051,
+        "hv_ratio_std": 0.002475,
+        "hv_ratio_min": 1.035582,
+        "hv_ratio_max": 1.042431,
+        "compromise_dist_mean": 0.502232,
+        "compromise_dist_min": 0.497554,
+        "feasible_pct": 100.0
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "front_size": 175,
+          "hypervolume": 0.8763,
+          "hv_ratio_vs_lp": 1.039069,
+          "compromise_dist_ideal": 0.511271,
+          "feasible_all": true,
+          "runtime_s": 13.21
+        },
+        {
+          "seed": 2,
+          "front_size": 173,
+          "hypervolume": 0.87336,
+          "hv_ratio_vs_lp": 1.035582,
+          "compromise_dist_ideal": 0.500696,
+          "feasible_all": true,
+          "runtime_s": 13.47
+        },
+        {
+          "seed": 3,
+          "front_size": 180,
+          "hypervolume": 0.874115,
+          "hv_ratio_vs_lp": 1.036478,
+          "compromise_dist_ideal": 0.502573,
+          "feasible_all": true,
+          "runtime_s": 12.95
+        },
+        {
+          "seed": 4,
+          "front_size": 175,
+          "hypervolume": 0.874299,
+          "hv_ratio_vs_lp": 1.036696,
+          "compromise_dist_ideal": 0.499068,
+          "feasible_all": true,
+          "runtime_s": 12.38
+        },
+        {
+          "seed": 5,
+          "front_size": 178,
+          "hypervolume": 0.879136,
+          "hv_ratio_vs_lp": 1.042431,
+          "compromise_dist_ideal": 0.497554,
+          "feasible_all": true,
+          "runtime_s": 12.96
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "season": "2024-25",
+        "case": "low",
+        "cost_case": "base",
+        "steel_year": "2025-26"
+      },
+      "pop": 180,
+      "gens": 300,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lp_reference": {
+        "front_size": 42,
+        "hypervolume": 0.846808,
+        "compromise_dist_ideal": 0.468977,
+        "compromise_summary": {
+          "net_benefit_inr": -243387962.95058006,
+          "utilised_t": 10206933.49014953,
+          "utilised_pct_of_supply": 26.2746380511384,
+          "transport_work_tkm": 518474670.29074657,
+          "mean_haul_km": 50.79632102933895,
+          "net_co2_t": 2577705.406076414,
+          "by_lane": {
+            "STEEL_RAW": {
+              "material": "Steelmaking slag (LD/EAF)",
+              "supply_t": 25714285.714285713,
+              "cap_t": 8248808.0,
+              "moved_t": 5993843.079295976,
+              "utilisation_pct": 23.309389752817687,
+              "net_benefit_inr": 519592693.6251349,
+              "net_co2_t": 2080386.6497915352
+            },
+            "ASH_POZ": {
+              "material": "Bagasse fly ash",
+              "supply_t": 1328036.85,
+              "cap_t": 8248808.0,
+              "moved_t": 1241323.75,
+              "utilisation_pct": 93.47058027794935,
+              "net_benefit_inr": -290469757.5,
+              "net_co2_t": 515149.3562499999
+            },
+            "MOL_DIST": {
+              "material": "Molasses",
+              "supply_t": 11804772.0,
+              "cap_t": 2974802.5440000007,
+              "moved_t": 2971766.660853553,
+              "utilisation_pct": 25.17428257702523,
+              "net_benefit_inr": -472510899.075715,
+              "net_co2_t": -17830.599965121317
+            }
+          }
+        }
+      },
+      "nsga2_summary": {
+        "hv_ratio_mean": 1.029607,
+        "hv_ratio_std": 0.006145,
+        "hv_ratio_min": 1.023603,
+        "hv_ratio_max": 1.038067,
+        "compromise_dist_mean": 0.494141,
+        "compromise_dist_min": 0.478079,
+        "feasible_pct": 100.0
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "front_size": 176,
+          "hypervolume": 0.879043,
+          "hv_ratio_vs_lp": 1.038067,
+          "compromise_dist_ideal": 0.478079,
+          "feasible_all": true,
+          "runtime_s": 12.95
+        },
+        {
+          "seed": 2,
+          "front_size": 179,
+          "hypervolume": 0.877305,
+          "hv_ratio_vs_lp": 1.036015,
+          "compromise_dist_ideal": 0.49146,
+          "feasible_all": true,
+          "runtime_s": 12.84
+        },
+        {
+          "seed": 3,
+          "front_size": 173,
+          "hypervolume": 0.868665,
+          "hv_ratio_vs_lp": 1.025812,
+          "compromise_dist_ideal": 0.50333,
+          "feasible_all": true,
+          "runtime_s": 12.02
+        },
+        {
+          "seed": 4,
+          "front_size": 175,
+          "hypervolume": 0.867586,
+          "hv_ratio_vs_lp": 1.024538,
+          "compromise_dist_ideal": 0.502327,
+          "feasible_all": true,
+          "runtime_s": 12.78
+        },
+        {
+          "seed": 5,
+          "front_size": 175,
+          "hypervolume": 0.866795,
+          "hv_ratio_vs_lp": 1.023603,
+          "compromise_dist_ideal": 0.495507,
+          "feasible_all": true,
+          "runtime_s": 12.37
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "season": "2024-25",
+        "case": "high",
+        "cost_case": "base",
+        "steel_year": "2025-26"
+      },
+      "pop": 180,
+      "gens": 300,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lp_reference": {
+        "front_size": 38,
+        "hypervolume": 0.795016,
+        "compromise_dist_ideal": 0.463523,
+        "compromise_summary": {
+          "net_benefit_inr": -371106616.2389297,
+          "utilised_t": 29606717.33158251,
+          "utilised_pct_of_supply": 58.65606608733304,
+          "transport_work_tkm": 1706857637.928629,
+          "mean_haul_km": 57.65102624558329,
+          "net_co2_t": 13151351.139281388,
+          "by_lane": {
+            "STEEL_RAW": {
+              "material": "Steelmaking slag (LD/EAF)",
+              "supply_t": 34285714.28571428,
+              "cap_t": 44276690.0,
+              "moved_t": 21289232.169496443,
+              "utilisation_pct": 62.093593827697966,
+              "net_benefit_inr": 1216980894.5327551,
+              "net_co2_t": 9872310.346253907
+            },
+            "ASH_POZ": {
+              "material": "Bagasse fly ash",
+              "supply_t": 3541431.5999999996,
+              "cap_t": 44276690.0,
+              "moved_t": 3541431.5999999996,
+              "utilisation_pct": 100.0,
+              "net_benefit_inr": -828694994.4000001,
+              "net_co2_t": 3307697.1144000003
+            },
+            "MOL_DIST": {
+              "material": "Molasses",
+              "supply_t": 12647970.0,
+              "cap_t": 4780932.660000001,
+              "moved_t": 4776053.562086068,
+              "utilisation_pct": 37.76142386553786,
+              "net_benefit_inr": -759392516.3716848,
+              "net_co2_t": -28656.321372516402
+            }
+          }
+        }
+      },
+      "nsga2_summary": {
+        "hv_ratio_mean": 1.109366,
+        "hv_ratio_std": 0.004596,
+        "hv_ratio_min": 1.100247,
+        "hv_ratio_max": 1.112589,
+        "compromise_dist_mean": 0.47367,
+        "compromise_dist_min": 0.468916,
+        "feasible_pct": 100.0
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "front_size": 180,
+          "hypervolume": 0.883443,
+          "hv_ratio_vs_lp": 1.111226,
+          "compromise_dist_ideal": 0.469976,
+          "feasible_all": true,
+          "runtime_s": 11.99
+        },
+        {
+          "seed": 2,
+          "front_size": 180,
+          "hypervolume": 0.883174,
+          "hv_ratio_vs_lp": 1.110888,
+          "compromise_dist_ideal": 0.474122,
+          "feasible_all": true,
+          "runtime_s": 12.21
+        },
+        {
+          "seed": 3,
+          "front_size": 180,
+          "hypervolume": 0.874714,
+          "hv_ratio_vs_lp": 1.100247,
+          "compromise_dist_ideal": 0.484418,
+          "feasible_all": true,
+          "runtime_s": 11.85
+        },
+        {
+          "seed": 4,
+          "front_size": 180,
+          "hypervolume": 0.883961,
+          "hv_ratio_vs_lp": 1.111878,
+          "compromise_dist_ideal": 0.468916,
+          "feasible_all": true,
+          "runtime_s": 11.96
+        },
+        {
+          "seed": 5,
+          "front_size": 180,
+          "hypervolume": 0.884527,
+          "hv_ratio_vs_lp": 1.112589,
+          "compromise_dist_ideal": 0.470916,
+          "feasible_all": true,
+          "runtime_s": 11.86
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "season": "2023-24",
+        "case": "low",
+        "cost_case": "base",
+        "steel_year": "2025-26"
+      },
+      "pop": 180,
+      "gens": 300,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "lp_reference": {
+        "front_size": 41,
+        "hypervolume": 0.841056,
+        "compromise_dist_ideal": 0.481,
+        "compromise_summary": {
+          "net_benefit_inr": -343619791.8310752,
+          "utilised_t": 10760295.935938809,
+          "utilised_pct_of_supply": 26.522219193667272,
+          "transport_work_tkm": 546142792.5802104,
+          "mean_haul_km": 50.755369167508015,
+          "net_co2_t": 2643132.847401678,
+          "by_lane": {
+            "STEEL_RAW": {
+              "material": "Steelmaking slag (LD/EAF)",
+              "supply_t": 25714285.714285713,
+              "cap_t": 8248808.0,
+              "moved_t": 5993843.079295976,
+              "utilisation_pct": 23.309389752817687,
+              "net_benefit_inr": 519592693.6251349,
+              "net_co2_t": 2080386.6497915352
+            },
+            "ASH_POZ": {
+              "material": "Bagasse fly ash",
+              "supply_t": 1502351.55,
+              "cap_t": 8248808.0,
+              "moved_t": 1404619.75,
+              "utilisation_pct": 93.49474495500071,
+              "net_benefit_inr": -328681021.5,
+              "net_co2_t": 582917.1962499999
+            },
+            "MOL_DIST": {
+              "material": "Molasses",
+              "supply_t": 13354236.0,
+              "cap_t": 3365267.472,
+              "moved_t": 3361833.1066428316,
+              "utilisation_pct": 25.174282577025235,
+              "net_benefit_inr": -534531463.9562102,
+              "net_co2_t": -20170.998639856985
+            }
+          }
+        }
+      },
+      "nsga2_summary": {
+        "hv_ratio_mean": 1.023495,
+        "hv_ratio_std": 0.003405,
+        "hv_ratio_min": 1.021084,
+        "hv_ratio_max": 1.02831,
+        "compromise_dist_mean": 0.493868,
+        "compromise_dist_min": 0.488739,
+        "feasible_pct": 100.0
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "front_size": 176,
+          "hypervolume": 0.858795,
+          "hv_ratio_vs_lp": 1.021091,
+          "compromise_dist_ideal": 0.488739,
+          "feasible_all": true,
+          "runtime_s": 11.9
+        },
+        {
+          "seed": 2,
+          "front_size": 174,
+          "hypervolume": 0.864866,
+          "hv_ratio_vs_lp": 1.02831,
+          "compromise_dist_ideal": 0.500637,
+          "feasible_all": true,
+          "runtime_s": 12.02
+        },
+        {
+          "seed": 3,
+          "front_size": 175,
+          "hypervolume": 0.858789,
+          "hv_ratio_vs_lp": 1.021084,
+          "compromise_dist_ideal": 0.492227,
+          "feasible_all": true,
+          "runtime_s": 11.72
+        }
+      ]
+    },
+    {
+      "scenario": {
+        "season": "2025-26",
+        "case": "low",
+        "cost_case": "base",
+        "steel_year": "2025-26"
+      },
+      "pop": 180,
+      "gens": 300,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "lp_reference": {
+        "front_size": 40,
+        "hypervolume": 0.844716,
+        "compromise_dist_ideal": 0.473407,
+        "compromise_summary": {
+          "net_benefit_inr": -278853906.7818175,
+          "utilised_t": 10398838.17226423,
+          "utilised_pct_of_supply": 26.390773885740167,
+          "transport_work_tkm": 528069904.3964817,
+          "mean_haul_km": 50.7816253747413,
+          "net_co2_t": 2604357.375808726,
+          "by_lane": {
+            "STEEL_RAW": {
+              "material": "Steelmaking slag (LD/EAF)",
+              "supply_t": 25714285.714285713,
+              "cap_t": 8248808.0,
+              "moved_t": 5993843.079295976,
+              "utilisation_pct": 23.309389752817687,
+              "net_benefit_inr": 519592693.6251349,
+              "net_co2_t": 2080386.6497915352
+            },
+            "ASH_POZ": {
+              "material": "Bagasse fly ash",
+              "supply_t": 1384283.25,
+              "cap_t": 8248808.0,
+              "moved_t": 1307365.075,
+              "utilisation_pct": 94.44346559853267,
+              "net_benefit_inr": -305923427.55,
+              "net_co2_t": 542556.506125
+            },
+            "MOL_DIST": {
+              "material": "Molasses",
+              "supply_t": 12304740.0,
+              "cap_t": 3100794.4800000004,
+              "moved_t": 3097630.0179682546,
+              "utilisation_pct": 25.174282577025235,
+              "net_benefit_inr": -492523172.8569525,
+              "net_co2_t": -18585.780107809525
+            }
+          }
+        }
+      },
+      "nsga2_summary": {
+        "hv_ratio_mean": 1.021039,
+        "hv_ratio_std": 0.007931,
+        "hv_ratio_min": 1.014617,
+        "hv_ratio_max": 1.032214,
+        "compromise_dist_mean": 0.497919,
+        "compromise_dist_min": 0.474924,
+        "feasible_pct": 100.0
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "front_size": 175,
+          "hypervolume": 0.858472,
+          "hv_ratio_vs_lp": 1.016285,
+          "compromise_dist_ideal": 0.517042,
+          "feasible_all": true,
+          "runtime_s": 11.13
+        },
+        {
+          "seed": 2,
+          "front_size": 175,
+          "hypervolume": 0.871928,
+          "hv_ratio_vs_lp": 1.032214,
+          "compromise_dist_ideal": 0.474924,
+          "feasible_all": true,
+          "runtime_s": 10.61
+        },
+        {
+          "seed": 3,
+          "front_size": 177,
+          "hypervolume": 0.857063,
+          "hv_ratio_vs_lp": 1.014617,
+          "compromise_dist_ideal": 0.501792,
+          "feasible_all": true,
+          "runtime_s": 10.78
+        }
+      ]
+    }
+  ]
+}
